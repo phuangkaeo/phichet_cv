@@ -334,3 +334,80 @@ body.sub .bar-id a:hover span{color:var(--teal)}
 
 /* keywords inside the parcours */
 .job li b,.job .where b{font-weight:600;color:var(--ink)}
+
+/* ---------- Phase 2: availability badge, CTA order, mobile first screen ---------- */
+.avail{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+  font-family:"Archivo",sans-serif;font-size:13px;font-weight:600;color:var(--ink);
+  padding:6px 12px 6px 10px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.35);
+}
+.avail::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:#1f9d55;
+  box-shadow:0 0 0 3px rgba(31,157,85,.18);flex:none;
+}
+.actions{align-items:center}
+.btn-link{
+  font-family:"Archivo",sans-serif;font-size:14px;font-weight:600;color:var(--teal);
+  text-decoration:none;padding:11px 4px;
+}
+.btn-link:hover{text-decoration:underline}
+@media (max-width:860px){
+  .hero{min-height:0;padding:92px 0 28px;justify-content:flex-start}
+  .hero-grid{grid-template-columns:1fr 84px;gap:16px;align-items:start}
+  .hero-grid > div{min-width:0}
+  .portrait{width:84px;margin-top:44px}
+  h1{font-size:clamp(38px,11vw,56px)}
+  .lead{font-size:18px;margin-top:16px}
+  .role{margin-bottom:12px}
+  .actions{order:2;margin-top:22px;gap:8px}
+  .actions .btn{flex:1 1 auto;text-align:center;padding:13px 16px;min-height:44px}
+  .actions .btn-link{flex-basis:100%;padding:6px 0}
+  .trend{order:3;margin-top:28px}
+}
+/* CTAs sit right under the pitch on every screen size */
+.actions{order:2}
+.trend{order:3}
+@media (min-width:861px){ .actions{margin-top:34px} }
+/* project cards: the business question above the result */
+.psum .q{font-family:"Archivo",sans-serif;font-size:14px;font-weight:600;color:var(--teal);
+  margin:10px 0 6px;line-height:1.45;max-width:60ch}
+.psum .q::before{content:"Question · ";color:var(--muted);font-weight:500}
+html[lang="en"] .psum .q::before{content:"Question · "}
+/* ---------- header nav + CV ---------- */
+.bar-right{display:flex;align-items:center;gap:22px}
+.bar-nav{display:flex;gap:20px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.bar.stuck .bar-nav{opacity:1;pointer-events:auto}
+.bar-nav a{font-family:"Archivo",sans-serif;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.bar-nav a:hover{color:var(--teal)}
+.bar-cv{font-family:"Archivo",sans-serif;font-size:13px;font-weight:600;text-decoration:none;
+  color:var(--paper);background:var(--teal);padding:7px 14px;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.bar.stuck .bar-cv{opacity:1;pointer-events:auto}
+section{scroll-margin-top:100px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- mobile bottom action bar ---------- */
+.mbar{display:none}
+@media (max-width:860px){
+  .bar{height:76px}
+  .bar-nav{display:none}
+  .bar-right{gap:14px}
+  .bar-cv{display:none}
+  .mbar{
+    display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(237,238,233,.97);border-top:1px solid var(--rule);
+    transform:translateY(110%);transition:transform .3s ease;
+  }
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;text-align:center;padding:12px 10px;min-height:44px}
+  footer{padding-bottom:90px}
+  /* project figures: three compact columns instead of a tall stack */
+  .nums{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .num{border-top:0;border-right:1px solid var(--rule);padding:10px 8px 10px 0}
+  .num + .num{padding-left:10px}
+  .num:last-child{border-right:0}
+  .num .n{font-size:24px}
+  .num .c{font-size:12px}
+}

@@ -20,8 +20,16 @@
     <span>Phichet PHUANGKAEO</span>
   </div>
   </div>
+  <div class="bar-right">
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#projets" data-fr="Projets" data-en="Projects">Projets</a>
+    <a href="#parcours" data-fr="Parcours" data-en="Experience">Parcours</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+  </nav>
+  <a class="bar-cv" href="cv-phichet-phuangkaeo.pdf" download data-fr="CV" data-en="CV">CV</a>
   <div class="lang" role="group" aria-label="Langue">
     <button id="btn-fr" aria-pressed="true">FR</button><i>/</i><button id="btn-en" aria-pressed="false">EN</button>
+  </div>
   </div>
 </div>
 
@@ -34,8 +42,10 @@
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <p class="role lift" id="role" data-fr="Analyste data et business intelligence"
-           data-en="Data and business intelligence analyst">Analyste data et business intelligence</p>
+        <p class="avail" data-fr="Disponible · Stage ou alternance · Lille, Paris, Lyon"
+           data-en="Available · Internship or work-study · Lille, Paris, Lyon">Disponible · Stage ou alternance · Lille, Paris, Lyon</p>
+        <p class="role lift" id="role" data-fr="Data Analyst / BI · M1 MIADS, IAE Lille"
+           data-en="Data Analyst / BI · M1 MIADS, IAE Lille">Data Analyst / BI · M1 MIADS, IAE Lille</p>
         <h1 class="split"><span class="w">Phichet</span><span class="l2"><span class="w">PHUANGKAEO</span></span></h1>
         <p class="lead lift" id="lead"
            data-fr="Je transforme un besoin flou en indicateur précis : clair, suivi, utilisé."
@@ -49,12 +59,12 @@
     </div>
 
     <div class="actions">
-      <a class="btn btn-main" href="mailto:phichet.phuangkaeo@outlook.com"
-         data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
-      <a class="btn btn-plain" href="presentation.html"
-         data-fr="Présentation, 90 secondes" data-en="Presentation, 90 seconds">Présentation, 90 secondes</a>
-      <a class="btn btn-plain" href="cv-phichet-phuangkaeo.pdf" download
+      <a class="btn btn-main" href="cv-phichet-phuangkaeo.pdf" download
          data-fr="Télécharger le CV" data-en="Download the CV">Télécharger le CV</a>
+      <a class="btn btn-plain" href="mailto:phichet.phuangkaeo@outlook.com"
+         data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+      <a class="btn-link" href="presentation.html"
+         data-fr="Voir la présentation vidéo →" data-en="Watch the video intro →">Voir la présentation vidéo →</a>
     </div>
   </div>
 
@@ -76,6 +86,78 @@
         <dd data-fr="M1 MIADS, IAE Lille" data-en="M1 MIADS, IAE Lille">M1 MIADS, IAE Lille</dd>
       </dl>
   </div>
+
+  <!-- PROJECTS -->
+  <section id="projets">
+    <div class="s-name" data-fr="Projets" data-en="Projects">Projets</div>
+    <div class="s-body">
+
+
+      <a class="psum" href="projet-bi-supply-chain.html">
+        <h3 data-fr="BI supply chain pour un industriel" data-en="Supply-chain BI for a manufacturer">BI supply chain pour un industriel</h3>
+        <p class="q" data-fr="Comment donner à la direction et aux équipes de deux usines une vue fiable des achats, des stocks, de la production et de la qualité ?"
+           data-en="How do you give management and the teams of two plants one reliable view of purchasing, stock, production and quality?">Comment donner à la direction et aux équipes de deux usines une vue fiable des achats, des stocks, de la production et de la qualité ?</p>
+        <p class="sub" data-fr="34 rapports (11 tableaux de bord de direction, 23 rapports d'équipe) construits depuis SAP, Excel et TM1, chacun validé sur maquette avec son utilisateur."
+           data-en="34 reports (11 management dashboards, 23 team reports) built from SAP, Excel and TM1, each one validated on a mock-up with its user.">34 rapports (11 tableaux de bord de direction, 23 rapports d'équipe) construits depuis SAP, Excel et TM1, chacun validé sur maquette avec son utilisateur.</p>
+        <div class="tags">
+          <span class="tag">SAP BusinessObjects</span><span class="tag">Web Intelligence</span><span class="tag">SAP ERP</span>
+          <span class="tag">IBM TM1</span><span class="tag">Supply chain</span><span class="tag">OEE</span>
+        </div>
+        <div class="nums countup">
+          <div class="num"><div class="n" data-count="34">34</div>
+            <div class="c" data-fr="tableaux de bord et rapports" data-en="dashboards and reports">tableaux de bord et rapports</div></div>
+          <div class="num"><div class="n" data-count="8">8</div>
+            <div class="c" data-fr="domaines de la supply chain" data-en="supply-chain areas">domaines de la supply chain</div></div>
+          <div class="num"><div class="n" data-count="2">2</div>
+            <div class="c" data-fr="usines pilotées" data-en="plants covered">usines pilotées</div></div>
+        </div>
+        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
+      </a>
+
+      <a class="psum" href="projet-scoring-pd.html">
+        <h3 data-fr="Scoring de probabilité de défaut" data-en="Probability-of-default scoring">Scoring de probabilité de défaut</h3>
+        <p class="q" data-fr="Peut-on estimer le risque de défaut d'entreprises du Nord à partir de leurs seules données publiques ?"
+           data-en="Can you estimate the default risk of companies in the Nord region from public data alone?">Peut-on estimer le risque de défaut d'entreprises du Nord à partir de leurs seules données publiques ?</p>
+        <p class="sub" data-fr="Pipeline Databricks automatisé, de l'API INPI jusqu'au score par entreprise, avec un modèle à part pour les assureurs, dont les comptes ne suivent pas le PCG."
+           data-en="An automated Databricks pipeline from the INPI API to a score per company, with a separate model for insurers, whose accounts don't follow the French chart of accounts.">Pipeline Databricks automatisé, de l'API INPI jusqu'au score par entreprise, avec un modèle à part pour les assureurs, dont les comptes ne suivent pas le PCG.</p>
+        <div class="tags">
+          <span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Python</span>
+          <span class="tag">SQL</span><span class="tag">Unity Catalog</span><span class="tag">API INPI RNE</span>
+        </div>
+        <div class="nums countup">
+          <div class="num"><div class="n" data-count="16">16</div>
+            <div class="c" data-fr="entreprises analysées" data-en="companies analysed">entreprises analysées</div></div>
+          <div class="num"><div class="n" data-count="5">5</div>
+            <div class="c" data-fr="secteurs couverts" data-en="sectors covered">secteurs couverts</div></div>
+          <div class="num"><div class="n" data-count="3">3</div>
+            <div class="c" data-fr="couches Bronze, Silver, Gold" data-en="layers: Bronze, Silver, Gold">couches Bronze, Silver, Gold</div></div>
+        </div>
+        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
+      </a>
+
+      <a class="psum" href="projet-rfm.html">
+        <h3 data-fr="Segmentation client RFM" data-en="RFM customer segmentation">Segmentation client RFM</h3>
+        <p class="q" data-fr="Quels clients fidéliser en priorité, et à quel moment leur parler ?"
+           data-en="Which customers should you retain first, and when should you reach them?">Quels clients fidéliser en priorité, et à quel moment leur parler ?</p>
+        <p class="sub" data-fr="Les 502 « Champions » dépensent près de 5 fois plus que le segment « Autres », et 70 % de l'activité a lieu le matin et l'après-midi : la cible et la fenêtre des campagnes."
+           data-en="The 502 “Champions” spend almost 5 times more than the “Other” segment, and 70% of activity happens in the morning and afternoon: the target and the window for campaigns.">Les 502 « Champions » dépensent près de 5 fois plus que le segment « Autres », et 70 % de l'activité a lieu le matin et l'après-midi : la cible et la fenêtre des campagnes.</p>
+        <div class="tags">
+          <span class="tag">R</span><span class="tag">Shiny</span><span class="tag">dplyr</span>
+          <span class="tag">ggplot2</span><span class="tag">randomForest</span><span class="tag">Power BI</span>
+        </div>
+        <div class="nums countup">
+          <div class="num"><div class="n" data-count="24399">24 399</div>
+            <div class="c" data-fr="clients segmentés" data-en="customers segmented">clients segmentés</div></div>
+          <div class="num"><div class="n" data-count="6">6</div>
+            <div class="c" data-fr="segments RFM" data-en="RFM segments">segments RFM</div></div>
+          <div class="num"><div class="n" data-count="5" data-suffix="×">5×</div>
+            <div class="c" data-fr="panier des Champions vs « Autres »" data-en="Champions basket vs “Other”">panier des Champions vs « Autres »</div></div>
+        </div>
+        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
+      </a>
+
+    </div>
+  </section>
 
   <!-- EXPERIENCE -->
   <section id="parcours">
@@ -236,75 +318,6 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projets">
-    <div class="s-name" data-fr="Projets" data-en="Projects">Projets</div>
-    <div class="s-body">
-
-
-      <a class="psum" href="projet-bi-supply-chain.html">
-        <h3 data-fr="BI supply chain pour un industriel" data-en="Supply-chain BI for a manufacturer">BI supply chain pour un industriel</h3>
-        <p class="sub"
-           data-fr="34 tableaux de bord et rapports pour piloter les achats, les stocks, la production et la qualité d'un fabricant thaïlandais de snacks."
-           data-en="34 dashboards and reports to steer purchasing, inventory, production and quality at a Thai snack-food manufacturer.">34 tableaux de bord et rapports pour piloter les achats, les stocks, la production et la qualité d'un fabricant thaïlandais de snacks.</p>
-        <div class="tags">
-          <span class="tag">SAP BusinessObjects</span><span class="tag">Web Intelligence</span><span class="tag">SAP ERP</span>
-          <span class="tag">IBM TM1</span><span class="tag">Supply chain</span><span class="tag">OEE</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="34">0</div>
-            <div class="c" data-fr="tableaux de bord et rapports" data-en="dashboards and reports">tableaux de bord et rapports</div></div>
-          <div class="num"><div class="n" data-count="8">0</div>
-            <div class="c" data-fr="domaines de la supply chain" data-en="supply-chain areas">domaines de la supply chain</div></div>
-          <div class="num"><div class="n" data-count="24">0</div>
-            <div class="c" data-fr="conçus par moi" data-en="designed by me">conçus par moi</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-      <a class="psum" href="projet-scoring-pd.html">
-        <h3 data-fr="Scoring de probabilité de défaut" data-en="Probability-of-default scoring">Scoring de probabilité de défaut</h3>
-        <p class="sub"
-           data-fr="Un pipeline Medallion sur des entreprises du Nord, de l'extraction API jusqu'au score de risque."
-           data-en="A Medallion pipeline on companies in the Nord region, from API extraction to a risk score.">Un pipeline Medallion sur des entreprises du Nord, de l'extraction API jusqu'au score de risque.</p>
-        <div class="tags">
-          <span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Python</span>
-          <span class="tag">SQL</span><span class="tag">Unity Catalog</span><span class="tag">API INPI RNE</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="16">0</div>
-            <div class="c" data-fr="entreprises analysées" data-en="companies analysed">entreprises analysées</div></div>
-          <div class="num"><div class="n" data-count="5">0</div>
-            <div class="c" data-fr="secteurs couverts" data-en="sectors covered">secteurs couverts</div></div>
-          <div class="num"><div class="n" data-count="3" data-suffix="%">0</div>
-            <div class="c" data-fr="probabilité moyenne (exemple)" data-en="average probability (sample)">probabilité moyenne (exemple)</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-      <a class="psum" href="projet-rfm.html">
-        <h3 data-fr="Segmentation client RFM" data-en="RFM customer segmentation">Segmentation client RFM</h3>
-        <p class="sub"
-           data-fr="Une application R / Shiny sur le comportement d'achat e-commerce, du nettoyage des données jusqu'à la restitution Power BI."
-           data-en="An R / Shiny application on e-commerce purchase behaviour, from data cleansing to Power BI reporting.">Une application R / Shiny sur le comportement d'achat e-commerce, du nettoyage des données jusqu'à la restitution Power BI.</p>
-        <div class="tags">
-          <span class="tag">R</span><span class="tag">Shiny</span><span class="tag">dplyr</span>
-          <span class="tag">ggplot2</span><span class="tag">randomForest</span><span class="tag">Power BI</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="24399">0</div>
-            <div class="c" data-fr="clients segmentés" data-en="customers segmented">clients segmentés</div></div>
-          <div class="num"><div class="n" data-count="6">0</div>
-            <div class="c" data-fr="segments RFM" data-en="RFM segments">segments RFM</div></div>
-          <div class="num"><div class="n" data-count="28" data-suffix="%">0</div>
-            <div class="c" data-fr="du panier à l'achat" data-en="cart to purchase">du panier à l'achat</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-    </div>
-  </section>
-
   <!-- LANGUAGES -->
   <section id="langues">
     <div class="s-name" data-fr="Langues" data-en="Languages">Langues</div>
@@ -335,6 +348,10 @@
   </section>
 
   <footer>Phichet Phuangkaeo, Lille, 2026</footer>
+  <div class="mbar" id="mbar" aria-label="Actions rapides">
+    <a class="btn btn-main" href="cv-phichet-phuangkaeo.pdf" download data-fr="Télécharger le CV" data-en="Download the CV">Télécharger le CV</a>
+    <a class="btn btn-plain" href="mailto:phichet.phuangkaeo@outlook.com" data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+  </div>
 </main>
 </div>
 

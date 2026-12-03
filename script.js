@@ -8,6 +8,11 @@
     var past = window.scrollY > 150;
     bar.classList.toggle('stuck', past);
     if(portrait) portrait.classList.toggle('fade', past);
+    var mbar = document.getElementById('mbar');
+    if(mbar){
+      var nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 220;
+      mbar.classList.toggle('show', window.scrollY > window.innerHeight * 0.8 && !nearEnd);
+    }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
