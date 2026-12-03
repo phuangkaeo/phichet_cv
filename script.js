@@ -24,9 +24,10 @@
     var target = parseFloat(el.dataset.count);
     var dec = parseInt(el.dataset.dec || '0', 10);
     var suffix = el.dataset.suffix || '';
+    var prefix = el.dataset.prefix || '';
     function fmt(n){
-      if(dec > 0) return n.toFixed(dec);
-      return n >= 1000 ? n.toLocaleString('fr-FR').replace(/ /g,' ') : String(n);
+      if(dec > 0) return prefix + n.toFixed(dec).replace('.', document.documentElement.lang === 'en' ? '.' : ',');
+      return prefix + (n >= 1000 ? n.toLocaleString('fr-FR').replace(/ /g,' ') : String(n));
     }
     if(reduce){ el.textContent = fmt(target) + suffix; return; }
     var start = null, dur = 1000;

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" role="img" aria-label="Pipeline Bronze, Silver, Gold">
+  <rect width="1400" height="788" fill="#F4F4F0"/>
+  <g font-family="Archivo, Arial, sans-serif">
+    <text x="90" y="120" font-size="34" font-weight="600" fill="#16202C">API INPI RNE</text>
+    <text x="90" y="162" font-size="24" fill="#5A6672">+ repli Pappers.fr</text>
+    <g transform="translate(90,250)">
+      <rect width="330" height="300" rx="4" fill="#fff" stroke="#B07A3B" stroke-width="4"/>
+      <rect width="330" height="70" fill="#B07A3B"/>
+      <text x="28" y="47" font-size="32" font-weight="700" fill="#fff">Bronze</text>
+      <text x="28" y="130" font-size="24" fill="#16202C">Extraction brute</text>
+      <text x="28" y="168" font-size="24" fill="#5A6672">JSON par entreprise</text>
+    </g>
+    <path d="M440 400 h90" stroke="#16202C" stroke-width="4" marker-end="url(#a)"/>
+    <g transform="translate(545,250)">
+      <rect width="330" height="300" rx="4" fill="#fff" stroke="#8A949E" stroke-width="4"/>
+      <rect width="330" height="70" fill="#8A949E"/>
+      <text x="28" y="47" font-size="32" font-weight="700" fill="#fff">Silver</text>
+      <text x="28" y="130" font-size="24" fill="#16202C">Schémas par secteur</text>
+      <text x="28" y="168" font-size="24" fill="#5A6672">PCG / assurances</text>
+    </g>
+    <path d="M895 400 h90" stroke="#16202C" stroke-width="4" marker-end="url(#a)"/>
+    <g transform="translate(1000,250)">
+      <rect width="310" height="300" rx="4" fill="#fff" stroke="#D9900F" stroke-width="4"/>
+      <rect width="310" height="70" fill="#D9900F"/>
+      <text x="28" y="47" font-size="32" font-weight="700" fill="#16202C">Gold</text>
+      <text x="28" y="130" font-size="24" fill="#16202C">Score de défaut</text>
+      <text x="28" y="168" font-size="24" fill="#5A6672">par entreprise</text>
+    </g>
+    <text x="90" y="680" font-size="24" fill="#5A6672">Databricks · PySpark · Unity Catalog</text>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16202C"/></marker></defs>
+</svg>

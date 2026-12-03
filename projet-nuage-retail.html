@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance d'un réseau retail (Power BI) — Phichet Phuangkaeo</title>
+<meta name="description" content="Rapport Power BI pour la Direction Réseau d'une enseigne de 40 magasins : performance vs N-1, Top / Flop magasins et rentabilité des promotions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="box-logo.css">
+</head>
+<body class="ready sub">
+
+<div class="bar" id="bar">
+  <div class="bar-left">
+  <div class="huyml" data-huyml data-href="index.html" role="link" tabindex="0" aria-label="Accueil" title="Accueil"></div>
+  <div class="bar-id">
+    <a href="index.html" aria-label="Phichet Phuangkaeo, accueil">
+      <span>Phichet Phuangkaeo</span>
+    </a>
+  </div>
+  </div>
+  <div class="lang" role="group" aria-label="Langue">
+    <button id="btn-fr" aria-pressed="true">FR</button><i>/</i><button id="btn-en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<div id="app">
+<main class="wrap">
+
+  <div class="page-head">
+    <a class="back" href="index.html#projets"
+       data-fr="Retour aux projets" data-en="Back to the projects">Retour aux projets</a>
+    <h1 data-fr="Performance d'un réseau retail" data-en="Retail network performance">Performance d'un réseau retail</h1>
+    <p class="sub"
+       data-fr="Un rapport Power BI pour la Direction Réseau d'une enseigne de 40 magasins (Hyper, Super, Drive, 6 régions) sur 2024–2025."
+       data-en="A Power BI report for the network management of a 40-store retail chain (hypermarket, supermarket and drive formats, 6 regions) over 2024–2025.">Un rapport Power BI pour la Direction Réseau d'une enseigne de 40 magasins (Hyper, Super, Drive, 6 régions) sur 2024–2025.</p>
+    <div class="tags">
+      <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
+      <span class="tag" data-fr="Modèle en constellation" data-en="Fact constellation">Modèle en constellation</span>
+      <span class="tag">PBIP</span><span class="tag">Git</span>
+    </div>
+  </div>
+
+  <div class="body-block">
+    <div class="s-name" data-fr="Le projet" data-en="The project">Le projet</div>
+    <div class="s-body">
+
+      <div class="nums countup">
+        <div class="num"><div class="n" data-count="40">40</div>
+          <div class="c" data-fr="magasins suivis" data-en="stores tracked">magasins suivis</div></div>
+        <div class="num"><div class="n" data-count="117000">117 000</div>
+          <div class="c" data-fr="lignes de ventes remodelées" data-en="sales rows remodelled">lignes de ventes remodelées</div></div>
+        <div class="num"><div class="n" data-count="4">4</div>
+          <div class="c" data-fr="pages, une question chacune" data-en="pages, one question each">pages, une question chacune</div></div>
+      </div>
+
+      <div class="part" data-fr="La demande" data-en="The brief">La demande</div>
+      <ul class="plain">
+        <li data-fr="Suivre la performance des magasins sur deux ans, par magasin, format et région, toujours comparée à N-1."
+            data-en="Track store performance over two years, by store, format and region, always against the previous year.">Suivre la performance des magasins sur deux ans, par magasin, format et région, toujours comparée à N-1.</li>
+        <li data-fr="Repérer les magasins en Top / Flop selon le chiffre d'affaires, le nombre de clients ou la marge."
+            data-en="Spot the top and bottom stores by revenue, customer count or margin.">Repérer les magasins en Top / Flop selon le chiffre d'affaires, le nombre de clients ou la marge.</li>
+        <li data-fr="Dire si les promotions sont rentables : effet sur les unités vendues, le CA et la marge."
+            data-en="Say whether promotions pay off: effect on units sold, revenue and margin.">Dire si les promotions sont rentables : effet sur les unités vendues, le CA et la marge.</li>
+      </ul>
+
+      <div class="shots">
+        <figure class="shot wide">
+          <img src="nuage-synthese.jpg" loading="lazy" width="1400" height="810"
+               alt="Page Synthèse : KPI contre N-1, CA mensuel, CA par format et croissance par région">
+          <figcaption data-fr="Synthèse : comment se porte le réseau ? KPI contre N-1, CA mensuel, CA par format, croissance par région."
+                      data-en="Overview: how is the network doing? KPIs against last year, monthly revenue, revenue by format, growth by region.">Synthèse : comment se porte le réseau ? KPI contre N-1, CA mensuel, CA par format, croissance par région.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="nuage-topflop.jpg" loading="lazy" width="1400" height="810"
+               alt="Page Top / Flop : 10 meilleurs et 10 moins bons magasins">
+          <figcaption data-fr="Top / Flop : un bouton bascule le classement entre CA, clients et marge (paramètre de champs)."
+                      data-en="Top / Flop: one switch flips the ranking between revenue, customers and margin (field parameter).">Top / Flop : un bouton bascule le classement entre CA, clients et marge (paramètre de champs).</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="nuage-tendances.jpg" loading="lazy" width="1400" height="810"
+               alt="Page Tendances : 24 mois, cascade de l'écart de CA par région, carte de chaleur région × format">
+          <figcaption data-fr="Tendances : d'où vient la croissance (cascade par région) et où elle décroche (région × format)."
+                      data-en="Trends: where growth comes from (waterfall by region) and where it stalls (region × format).">Tendances : d'où vient la croissance (cascade par région) et où elle décroche (région × format).</figcaption>
+        </figure>
+      </div>
+
+      <div class="part" data-fr="Ce que montrent les données" data-en="What the data shows">Ce que montrent les données</div>
+      <div class="nums countup teal">
+        <div class="num"><div class="n" data-count="27" data-prefix="+" data-suffix=" %">+27 %</div>
+          <div class="c" data-fr="d'unités par jour de promo" data-en="units per promo day">d'unités par jour de promo</div></div>
+        <div class="num"><div class="n" data-count="2" data-prefix="+" data-suffix=" %">+2 %</div>
+          <div class="c" data-fr="de CA seulement" data-en="revenue only">de CA seulement</div></div>
+        <div class="num"><div class="n" data-count="4.7" data-dec="1" data-prefix="−" data-suffix=" %">−4,7 %</div>
+          <div class="c" data-fr="de marge par jour de promo" data-en="margin per promo day">de marge par jour de promo</div></div>
+      </div>
+      <p class="takeaway"
+         data-fr="La promotion achète du volume, pas de la valeur. À remise égale (environ 18 %), le Frais perd le plus de marge (−7,4 %) et le DPH le moins (−3,6 %). Recommandation : réduire la profondeur de remise sur le Frais et privilégier le DPH pour les opérations promotionnelles."
+         data-en="Promotions buy volume, not value. At the same discount (about 18%), fresh food loses the most margin (−7.4%) and household goods the least (−3.6%). Recommendation: cut discount depth on fresh food and favour household goods for promotions.">La promotion achète du volume, pas de la valeur. À remise égale (environ 18 %), le Frais perd le plus de marge (−7,4 %) et le DPH le moins (−3,6 %). Recommandation : réduire la profondeur de remise sur le Frais et privilégier le DPH pour les opérations promotionnelles.</p>
+
+      <div class="shots">
+        <figure class="shot wide">
+          <img src="nuage-promos.jpg" loading="lazy" width="1400" height="810"
+               alt="Page Promotions : effet d'une journée de promo par catégorie sur le volume, le CA et la marge">
+          <figcaption data-fr="Promotions : effet d'une journée de promo par catégorie, taux de marge en promo et hors promo, et la conclusion écrite pour la direction."
+                      data-en="Promotions: effect of a promo day by category, margin rate with and without promotion, and the written conclusion for management.">Promotions : effet d'une journée de promo par catégorie, taux de marge en promo et hors promo, et la conclusion écrite pour la direction.</figcaption>
+        </figure>
+      </div>
+
+      <div class="part" data-fr="Le modèle" data-en="The model">Le modèle</div>
+      <ul class="plain">
+        <li data-fr="Une table plate de ventes (grain jour × magasin × catégorie) restructurée en <b>schéma en constellation</b> : deux tables de faits (ventes journalières, objectifs mensuels) et quatre dimensions, dont une table de dates créée en DAX."
+            data-en="A flat sales table (day × store × category grain) rebuilt as a <b>fact constellation</b>: two fact tables (daily sales, monthly targets) and four dimensions, including a date table built in DAX.">Une table plate de ventes (grain jour × magasin × catégorie) restructurée en <b>schéma en constellation</b> : deux tables de faits (ventes journalières, objectifs mensuels) et quatre dimensions, dont une table de dates créée en DAX.</li>
+        <li data-fr="Nettoyage dans <b>Power Query</b> : casse incohérente (« NORD » / « Nord »), espaces parasites, surfaces manquantes, et une colonne identique à une autre sur 100 % des lignes, supprimée."
+            data-en="Cleansing in <b>Power Query</b>: inconsistent casing (“NORD” / “Nord”), stray spaces, missing floor areas, and one column identical to another on 100% of rows, removed.">Nettoyage dans <b>Power Query</b> : casse incohérente (« NORD » / « Nord »), espaces parasites, surfaces manquantes, et une colonne identique à une autre sur 100 % des lignes, supprimée.</li>
+        <li data-fr="Mesures <b>DAX</b> : comparaison N-1 (SAMEPERIODLASTYEAR), effet promo par jour, et un KPI choisi par l'utilisateur (SWITCH sur un paramètre)."
+            data-en="<b>DAX</b> measures: previous-year comparison (SAMEPERIODLASTYEAR), promo effect per day, and a user-selected KPI (SWITCH on a parameter).">Mesures <b>DAX</b> : comparaison N-1 (SAMEPERIODLASTYEAR), effet promo par jour, et un KPI choisi par l'utilisateur (SWITCH sur un paramètre).</li>
+        <li data-fr="Projet enregistré au format <b>PBIP</b> et versionné sur GitHub."
+            data-en="Saved in <b>PBIP</b> format and versioned on GitHub.">Projet enregistré au format <b>PBIP</b> et versionné sur GitHub.</li>
+      </ul>
+
+      <p class="note"
+         data-fr="Évaluation Power BI du M1 MIADS (IAE Lille), sur un jeu de données pédagogique fourni par l'école. Les données ne sont pas publiées."
+         data-en="Power BI assessment for the M1 MIADS (IAE Lille), on a teaching dataset provided by the school. The data is not published.">Évaluation Power BI du M1 MIADS (IAE Lille), sur un jeu de données pédagogique fourni par l'école. Les données ne sont pas publiées.</p>
+      <p class="note"><a href="https://github.com/phuangkaeo/powerbi-performance-reseau" target="_blank" rel="noopener"
+         data-fr="Voir le projet sur GitHub →" data-en="See the project on GitHub →">Voir le projet sur GitHub →</a></p>
+
+    </div>
+  </div>
+
+  <div class="next">
+    <span></span>
+    <a href="projet-bi-supply-chain.html" data-fr="Projet suivant : BI supply chain" data-en="Next project: supply-chain BI">Projet suivant : BI supply chain</a>
+  </div>
+
+  <footer>Phichet Phuangkaeo, Lille, 2026</footer>
+</main>
+</div>
+
+<script src="script.js" defer></script>
+<script src="box-logo.js" defer></script>
+</body>
+</html>
