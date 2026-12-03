@@ -204,7 +204,7 @@
           <div id="s2-f0" style="background: var(--card); border: 2px solid var(--saffron); color: var(--saffron); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Stage conventionné</div>
           <div id="s2-f1" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">4–6 mois</div>
           <div id="s2-f2" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Dès décembre</div>
-          <div id="s2-f3" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Métropole lilloise</div>
+          <div id="s2-f3" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Lille · Paris · Lyon</div>
         </div>
         <div id="s2-week" style="display: flex; gap: 24px;">
           <div class="day-box" id="s2-d0" style="width:190px;height:170px;border-radius:20px;background:var(--saffron);display:flex;flex-direction:column;align-items:center;justify-content:center;">
@@ -236,7 +236,7 @@
       <!-- SCENE 3: 0:19 - 0:36 · Experience -->
       <div id="scene-3" class="scene" style="align-items: center; justify-content: space-between; padding: 0 160px;">
         <div style="display: flex; flex-direction: column;">
-          <div id="s3-5ans" style="font-size: 190px; font-weight: 900; color: var(--saffron); line-height: 1; letter-spacing: -5px; transform-origin: left center;">5 ans</div>
+          <div id="s3-5ans" style="font-size: 190px; font-weight: 900; color: var(--saffron); line-height: 1; letter-spacing: -5px; transform-origin: left center;">6 ans</div>
           <div style="display: flex; align-items: center; gap: 24px; margin-top: 36px; font-size: 44px; font-weight: 700;">
             <span>Thaïlande</span>
             <div style="width: 180px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
@@ -331,7 +331,6 @@
       <div id="scene-8" class="scene" style="flex-direction: column; align-items: center; justify-content: center; text-align: center;">
         <div id="s8-q" style="font-size: 68px; font-weight: 700;">Des données inexploitées ?</div>
         <div id="s8-parlons" style="font-size: 96px; font-weight: 900; color: var(--saffron); margin-top: 12px;">Parlons-en.</div>
-        <div id="s8-url" style="margin-top: 56px; padding: 24px 56px; border-radius: 20px; background: var(--card); border: 3px solid var(--saffron); font-size: 48px; font-weight: 700; letter-spacing: 1px;">phuangkaeo.github.io</div>
         <div id="s8-merci" style="margin-top: 48px; font-size: 36px; font-weight: 500; color: var(--muted);">Merci</div>
       </div>
 
@@ -598,8 +597,10 @@
         const uf = smoothFade(st, 5.0, 0.35);
         const up = springPop(st, 5.0, 0.45);
         const uEl = document.getElementById('s8-url');
-        uEl.style.opacity = uf;
-        uEl.style.transform = `scale(${up})`;
+        if (uEl) {
+          uEl.style.opacity = uf;
+          uEl.style.transform = `scale(${up})`;
+        }
 
         document.getElementById('s8-merci').style.opacity = smoothFade(st, 6.5, 0.6);
       }
