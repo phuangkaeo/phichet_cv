@@ -116,3 +116,7 @@
   }
   .huyml__cr{text-align:right}
   .huyml__mail{font-size:25px}
+
+/* Logo doubles as a home link */
+.huyml[data-href]{cursor:pointer}
+.huyml[data-href]:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}

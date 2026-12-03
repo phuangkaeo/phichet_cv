@@ -102,11 +102,32 @@
     for (const c of cards) if (c.drag) { c.target = c.drag.from + (e.clientX - c.drag.x) * DRAG_K; any = true; }
     if (any) schedule();
   });
-  const onUp = () => {
-    let had = false;
-    for (const c of cards) if (c.drag) { c.drag = null; had = true; }
+  const onUp = e => {
+    let had = false, go = null;
+    for (const c of cards) if (c.drag) {
+      if (e && e.type === 'pointerup' && Math.abs(e.clientX - c.drag.x) < 6) go = c.host;
+      c.drag = null; had = true;
+    }
     if (had) snapSoon();
+    if (go) goHome(go);
   };
+  /* --- Tap (not drag) on the logo goes to the home page --- */
+  function goHome(host) {
+    const href = host.getAttribute('data-href');
+    if (!href) return;
+    const here = location.pathname.replace(/\/$/, '/index.html');
+    if (/(^|\/)index\.html$/.test(here) && /index\.html$/.test(href)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      location.href = href;
+    }
+  }
+  for (const c of cards) {
+    if (!c.host.getAttribute('data-href')) continue;
+    c.host.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(c.host); }
+    });
+  }
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', onUp);
 
