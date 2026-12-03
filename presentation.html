@@ -148,6 +148,35 @@
       font-weight: 600;
       min-width: 140px;
     }
+
+    /* ---------- Mobile ---------- */
+    #rotate-hint { display: none; }
+    /* the voice-over loader is an authoring tool: only shown with ?vo in the URL */
+    body:not(.authoring) label.file-btn { display: none; }
+    body.no-fs #fs-btn { display: none; }
+    @media (max-width: 900px) {
+      #controls {
+        left: 10px; right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 8px 12px; gap: 10px; border-radius: 14px;
+      }
+      #scrubber { flex: 1; min-width: 0; width: auto; }
+      #scene-label { display: none; }
+      #time-display { min-width: 0; font-size: 13px; white-space: nowrap; }
+      button, .file-btn { padding: 10px 14px; white-space: nowrap; }
+      #back { top: calc(12px + env(safe-area-inset-top)); left: 12px; padding: 8px 14px; font-size: 13px; }
+    }
+    @media (max-width: 900px) and (orientation: portrait) {
+      #rotate-hint {
+        display: block; margin-top: 18px; padding: 0 24px;
+        text-align: center; font-size: 14px; color: var(--muted);
+      }
+    }
+    /* phone in landscape: give the slide the full height, controls fade while playing */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #back { top: 8px; left: 8px; padding: 6px 12px; }
+      #controls { bottom: 8px; padding: 6px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -310,6 +339,7 @@
   </div>
 
   <!-- Player Controls -->
+  <p id="rotate-hint">&#8635;&nbsp; Tournez votre téléphone pour agrandir la présentation</p>
   <div id="controls">
     <button id="play-btn">▶ Play</button>
     <input type="range" id="scrubber" min="0" max="90" step="0.033" value="0" />
@@ -651,6 +681,11 @@
       }
     });
 
+    // Authoring tools and fullscreen support
+    if (/[?&]vo\b/.test(location.search)) document.body.classList.add('authoring');
+    const fsOK = document.fullscreenEnabled && document.documentElement.requestFullscreen;
+    if (!fsOK) document.body.classList.add('no-fs');
+
     // Fullscreen & Auto-hide UI
     let uiTimeout;
     document.getElementById('fs-btn').addEventListener('click', () => {
@@ -661,13 +696,16 @@
       }
     });
 
-    window.addEventListener('mousemove', () => {
+    function wakeUI() {
       document.body.classList.remove('hide-ui');
       clearTimeout(uiTimeout);
       if (isPlaying) {
         uiTimeout = setTimeout(() => document.body.classList.add('hide-ui'), 2200);
       }
-    });
+    }
+    window.addEventListener('mousemove', wakeUI);
+    window.addEventListener('touchstart', wakeUI, { passive: true });
+    playBtn.addEventListener('click', wakeUI);
 
     // Keyboard shortcuts (Space = Play/Pause)
     window.addEventListener('keydown', (e) => {
