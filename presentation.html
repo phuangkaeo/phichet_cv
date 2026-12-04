@@ -1,724 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Présentation — Phichet Phuangkaeo</title>
-  <meta name="description" content="Présentation de Phichet Phuangkaeo en 90 secondes : recherche de stage, expérience, projet et méthode.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #EDEEE9;
-      --card: #E4E6DF;
-      --border: #CFD2CA;
-      --text: #16202C;
-      --muted: #5A6672;
-      --saffron: #D9900F;   /* amber, as on the site */
-      --green: #0B6B66;     /* teal, low risk */
-      --red: #A8341C;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Présentation en 45 secondes — Phichet Phuangkaeo</title>
+<meta name="description" content="Phichet Phuangkaeo, Data Analyst / BI, en 45 secondes : parcours, projets et recherche de stage ou d'alternance.">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --k:.2;
+    --paper:#f4f2eb; --paper-2:#ebe8df; --ink:#111110; --muted:#74746a;
+    --accent:#14503b; --accent-soft:#d9e6dd; --signal:#d9552a;
+    --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#0b0b0a;color:var(--paper);font-family:var(--sans);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ---------- stage: designed at 1600×900, scaled to fit ---------- */
+  #viewport{position:relative;width:calc(1600px * var(--k,1));height:calc(900px * var(--k,1));
+    overflow:hidden;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  #stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;
+    transform:scale(var(--k,1));overflow:hidden;background:var(--ink)}
 
-    body {
-      background: #D7DACF;
-      color: var(--text);
-      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      user-select: none;
-    }
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .scene.on{visibility:visible}
+  .ink{background:var(--ink);color:var(--paper)}
+  .paper{background:var(--paper);color:var(--ink)}
+  .green{background:var(--accent);color:var(--paper)}
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-    /* 16:9 Stage Container */
-    #viewport {
-      width: 100vw;
-      height: 56.25vw;
-      max-height: 100vh;
-      max-width: 177.78vh;
-      background: var(--bg);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 25px 70px rgba(22,32,44,0.22);
-    }
+  [data-t]{will-change:transform,opacity}
+  .abs{position:absolute}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:.92}
+  .eyebrow{font:600 22px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+  .muted{opacity:.6}
+  .clip{overflow:hidden;display:block}
+  .sig{color:var(--signal)}
+  .acc{color:var(--accent)}
+  .rule{height:6px;background:var(--signal);transform-origin:0 50%}
+  .shot{border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(17,17,16,.25);background:#fff}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:190px;line-height:.85;letter-spacing:-.03em}
+  .stat span{display:block;font:500 30px/1.25 var(--sans);margin-top:14px;opacity:.75}
+  .pill{display:inline-flex;align-items:center;gap:16px;padding:16px 26px;border-radius:999px;
+    border:2px solid currentColor;font:600 26px/1 var(--sans)}
+  .pill i{width:14px;height:14px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 6px rgba(31,157,85,.25)}
+  .tool{position:absolute;left:0;top:0;white-space:nowrap}
 
-    /* Fixed 1920x1080 internal coordinate system scaled dynamically */
-    #stage {
-      width: 1920px;
-      height: 1080px;
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform-origin: top left;
-    }
+  /* end card buttons are real links */
+  .cta{display:flex;gap:20px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:24px 38px;border-radius:999px;
+    font:600 28px/1 var(--sans);background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+    transition:background .25s,color .25s}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:hover,.btn:focus-visible{background:var(--signal);border-color:var(--signal);color:var(--paper);outline:none}
 
-    .scene {
-      position: absolute;
-      inset: 0;
-      display: none;
-      padding: 0 180px;
-    }
-    .scene.active { display: flex; }
-
-    /* Controls Bar (auto-hides when playing in fullscreen) */
-    #controls {
-      position: fixed;
-      bottom: 20px;
-      background: rgba(237, 238, 233, 0.94);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      z-index: 100;
-      transition: opacity 0.3s ease;
-    }
-    body.hide-ui #controls { opacity: 0; pointer-events: none; }
-
-    button, .file-btn {
-      background: #0B6B66;
-      color: #EDEEE9;
-      border: none;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 9px 18px;
-      border-radius: 2px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .secondary-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .secondary-btn:hover { border-color: var(--text); }
-    #scrubber {
-      width: 320px;
-      accent-color: var(--saffron);
-      cursor: pointer;
-    }
-    #time-display {
-      font-variant-numeric: tabular-nums;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      min-width: 95px;
-    }
-    #back {
-      position: fixed;
-      top: 20px;
-      left: 24px;
-      z-index: 100;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      background: rgba(237, 238, 233, 0.94);
-      border: 1px solid var(--border);
-      padding: 9px 18px;
-      border-radius: 2px;
-      backdrop-filter: blur(10px);
-      transition: color 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
-    }
-    #back:hover { color: var(--text); border-color: var(--text); }
-    body.hide-ui #back { opacity: 0; pointer-events: none; }
-
-    /* the slides borrow the site's flat, ruled look */
-    #s2-f0, #s2-f1, #s2-f2, #s2-f3, #s2-pill,
-    .day-box, #s3-card, #s4-b0, #s4-b1, #s4-b2, #s4-b3,
-    #s5-r1-0, #s5-r1-1, #s5-r1-2, #s5-r2-0, #s5-r2-1, #s5-r2-2,
-    #s6-tile, #s7-r0, #s7-r1, #s7-r2, #s8-url { border-radius: 3px !important; }
-    #s3-card, #s6-tile { box-shadow: none !important; }
-    #s1-underline { border-radius: 0 !important; }
-    #s6-quote { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; }
-    #s4-marker { box-shadow: 0 4px 16px rgba(22,32,44,0.25) !important; }
-    /* ink on amber reads; paper on amber does not */
-    .day-box span, #s4-b2 { color: #16202C !important; }
-
-    #scene-label {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-      min-width: 140px;
-    }
-
-    /* ---------- Mobile ---------- */
-    #rotate-hint { display: none; }
-    /* the voice-over loader is an authoring tool: only shown with ?vo in the URL */
-    body:not(.authoring) label.file-btn { display: none; }
-    body.no-fs #fs-btn { display: none; }
-    @media (max-width: 900px) {
-      #controls {
-        left: 10px; right: 10px;
-        bottom: calc(10px + env(safe-area-inset-bottom));
-        padding: 8px 12px; gap: 10px; border-radius: 14px;
-      }
-      #scrubber { flex: 1; min-width: 0; width: auto; }
-      #scene-label { display: none; }
-      #time-display { min-width: 0; font-size: 13px; white-space: nowrap; }
-      button, .file-btn { padding: 10px 14px; white-space: nowrap; }
-      #back { top: calc(12px + env(safe-area-inset-top)); left: 12px; padding: 8px 14px; font-size: 13px; }
-    }
-    @media (max-width: 900px) and (orientation: portrait) {
-      #rotate-hint {
-        display: block; margin-top: 18px; padding: 0 24px;
-        text-align: center; font-size: 14px; color: var(--muted);
-      }
-    }
-    /* phone in landscape: give the slide the full height, controls fade while playing */
-    @media (max-height: 500px) and (orientation: landscape) {
-      #back { top: 8px; left: 8px; padding: 6px 12px; }
-      #controls { bottom: 8px; padding: 6px 10px; }
-    }
-  </style>
+  /* ---------- controls ---------- */
+  #controls{display:flex;align-items:center;gap:14px;margin-top:18px;
+    width:calc(1600px * var(--k,1));min-width:0;color:var(--paper);font:500 14px/1 var(--sans)}
+  #controls button,#controls a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,242,235,.25);
+    background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+  #controls button:hover,#controls a:hover{background:rgba(244,242,235,.1)}
+  #play{min-width:44px;background:var(--paper)!important;color:var(--ink)!important;border-color:var(--paper)!important}
+  #scrub{flex:1;min-width:60px;accent-color:var(--signal);height:4px;cursor:pointer}
+  #time{flex:none;font-variant-numeric:tabular-nums;opacity:.75;min-width:76px;text-align:right}
+  #rotate{display:none;margin-top:16px;font-size:14px;opacity:.7;text-align:center;padding:0 20px}
+  @media (max-width:900px) and (orientation:portrait){ #rotate{display:block} }
+  @media (max-width:640px){
+    #controls{gap:8px;width:calc(100vw - 24px)} #controls .wide{display:none}
+    #time{min-width:0}
+    #controls button,#controls a{height:44px;padding:0 12px}
+  }
+</style>
 </head>
 <body>
 
-  <a id="back" href="index.html">&#8592;&nbsp;&nbsp;Retour au site</a>
+<div id="viewport" aria-label="Présentation animée de 45 secondes">
+<div id="stage">
 
-  <div id="viewport">
-    <div id="stage">
+  <!-- 1 · 0–4.2  NAME -->
+  <section class="scene ink grain" data-t="0,4.2">
+    <p class="eyebrow abs muted" style="left:120px;top:120px" data-t="0.15,4.2" data-a="rise"
+       data-en="Introduction · 45 seconds">Présentation · 45 secondes</p>
+    <h1 class="serif abs" style="left:110px;top:230px;font-size:250px">
+      <span class="clip"><span style="display:block" data-t="0.3,4.2" data-a="slam">Phichet</span></span>
+      <span class="clip"><span style="display:block" data-t="0.55,4.2" data-a="slam">Phuangkaeo</span></span>
+    </h1>
+    <div class="rule abs" style="left:120px;top:735px;width:440px" data-t="1.2,4.2" data-a="wipe"></div>
+    <p class="abs" style="left:120px;top:770px;font:500 40px/1.2 var(--sans)" data-t="1.45,4.2" data-a="rise">Data Analyst / BI</p>
+    <span class="pill abs" style="right:120px;top:770px" data-t="2,4.2" data-a="rise"><i></i><span data-en="Available · Internship or work-study">Disponible · Stage ou alternance</span></span>
+  </section>
 
-      <!-- SCENE 1: 0:00 - 0:05 · Intro -->
-      <div id="scene-1" class="scene" style="flex-direction: column; justify-content: center; padding-left: 220px;">
-        <div style="overflow: hidden;">
-          <div id="s1-line1" style="font-size: 128px; font-weight: 800; letter-spacing: -3px; line-height: 1.05;">PHICHET</div>
-        </div>
-        <div style="overflow: hidden; margin-top: 4px;">
-          <div id="s1-line2" style="font-size: 128px; font-weight: 800; letter-spacing: -3px; line-height: 1.05;">PHUANGKAEO</div>
-        </div>
-        <div id="s1-underline" style="height: 10px; background: var(--saffron); border-radius: 5px; margin: 28px 0;"></div>
-        <div id="s1-sub" style="font-size: 52px; font-weight: 500; color: var(--muted);">Analyste Data & BI</div>
-      </div>
+  <!-- 2 · 4.2–9  THE PROMISE -->
+  <section class="scene paper" data-t="4.2,9">
+    <p class="serif abs" style="left:120px;top:170px;font-size:170px">
+      <span class="clip"><span style="display:block" data-t="4.35,9" data-a="slam" data-en="A fuzzy need.">Un besoin flou.</span></span>
+    </p>
+    <div class="abs" style="left:120px;top:262px;height:10px;width:1060px;background:var(--signal);transform-origin:0 50%" data-t="5.5,9" data-a="wipe"></div>
+    <p class="serif abs" style="left:120px;top:400px;font-size:170px;font-style:italic">
+      <span class="clip"><span class="acc" style="display:block" data-t="6,9" data-a="slam" data-en="A precise KPI.">Un indicateur précis.</span></span>
+    </p>
+    <p class="abs" style="left:126px;top:660px;font:600 46px/1 var(--sans);display:flex;gap:34px">
+      <span data-t="7,9" data-a="pop" data-en="clear">clair</span>
+      <span class="sig" data-t="7.3,9" data-a="pop">·</span>
+      <span data-t="7.5,9" data-a="pop" data-en="tracked">suivi</span>
+      <span class="sig" data-t="7.8,9" data-a="pop">·</span>
+      <span data-t="8,9" data-a="pop" data-en="used">utilisé</span>
+    </p>
+  </section>
 
-      <!-- SCENE 2: 0:05 - 0:19 · What I'm looking for -->
-      <div id="scene-2" class="scene" style="flex-direction: column; justify-content: center;">
-        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 64px;">
-          <div id="s2-f0" style="background: var(--card); border: 2px solid var(--saffron); color: var(--saffron); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Stage conventionné</div>
-          <div id="s2-f1" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">4–6 mois</div>
-          <div id="s2-f2" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Dès décembre</div>
-          <div id="s2-f3" style="background: var(--card); border: 2px solid var(--border); padding: 20px 36px; border-radius: 16px; font-size: 40px; font-weight: 700;">Lille · Paris · Lyon</div>
-        </div>
-        <div id="s2-week" style="display: flex; gap: 24px;">
-          <div class="day-box" id="s2-d0" style="width:190px;height:170px;border-radius:20px;background:var(--saffron);display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-size:56px;font-weight:800;color:var(--bg);">L</span>
-            <span style="font-size:24px;font-weight:600;margin-top:8px;color:var(--bg);">Entreprise</span>
-          </div>
-          <div class="day-box" id="s2-d1" style="width:190px;height:170px;border-radius:20px;background:var(--saffron);display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-size:56px;font-weight:800;color:var(--bg);">M</span>
-            <span style="font-size:24px;font-weight:600;margin-top:8px;color:var(--bg);">Entreprise</span>
-          </div>
-          <div class="day-box" id="s2-d2" style="width:190px;height:170px;border-radius:20px;background:var(--saffron);display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-size:56px;font-weight:800;color:var(--bg);">M</span>
-            <span style="font-size:24px;font-weight:600;margin-top:8px;color:var(--bg);">Entreprise</span>
-          </div>
-          <div class="day-box" id="s2-d3" style="width:190px;height:170px;border-radius:20px;border:3px solid var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-size:56px;font-weight:800;color:var(--text);">J</span>
-            <span style="font-size:24px;font-weight:600;margin-top:8px;color:var(--muted);">Cours</span>
-          </div>
-          <div class="day-box" id="s2-d4" style="width:190px;height:170px;border-radius:20px;border:3px solid var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-size:56px;font-weight:800;color:var(--text);">V</span>
-            <span style="font-size:24px;font-weight:600;margin-top:8px;color:var(--muted);">Cours</span>
-          </div>
-        </div>
-        <div id="s2-pill" style="margin-top:56px;align-self:flex-start;background:rgba(245,158,11,0.15);border:2px solid var(--saffron);color:var(--saffron);padding:16px 40px;border-radius:999px;font-size:36px;font-weight:700;">
-          ✦ Ouvert à l'alternance
-        </div>
-      </div>
-
-      <!-- SCENE 3: 0:19 - 0:36 · Experience -->
-      <div id="scene-3" class="scene" style="align-items: center; justify-content: space-between; padding: 0 160px;">
-        <div style="display: flex; flex-direction: column;">
-          <div id="s3-5ans" style="font-size: 190px; font-weight: 900; color: var(--saffron); line-height: 1; letter-spacing: -5px; transform-origin: left center;">6 ans</div>
-          <div style="display: flex; align-items: center; gap: 24px; margin-top: 36px; font-size: 44px; font-weight: 700;">
-            <span>Thaïlande</span>
-            <div style="width: 180px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
-              <div id="s3-line" style="height: 100%; background: var(--saffron);"></div>
-            </div>
-            <span id="s3-france">France</span>
-          </div>
-        </div>
-        <div id="s3-card" style="width: 820px; background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 48px;">
-          <div style="font-size: 44px; font-weight: 800;">oXya <span style="color: var(--muted); font-weight: 500;">· Lille · ≈ 2 ans</span></div>
-          <div style="font-size: 32px; font-weight: 600; color: var(--saffron); margin: 8px 0 40px;">Data engineer</div>
-          <div id="s3-sap" style="display: flex; align-items: center; gap: 24px; margin-bottom: 32px;">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D9900F" stroke-width="2.2">
-              <ellipse cx="12" cy="5" rx="9" ry="3" />
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-            </svg>
-            <span style="font-size: 36px; font-weight: 600;">Entrepôt de données · SAP</span>
-          </div>
-          <div id="s3-pbi" style="display: flex; align-items: center; gap: 24px;">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-              <rect id="s3-b1" x="3" y="12" width="4" height="8" rx="1" fill="#D9900F" />
-              <rect id="s3-b2" x="10" y="7" width="4" height="13" rx="1" fill="#D9900F" />
-              <rect id="s3-b3" x="17" y="2" width="4" height="18" rx="1" fill="#D9900F" />
-            </svg>
-            <span style="font-size: 36px; font-weight: 600;">Power BI · plusieurs entités</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 4: 0:36 - 0:47 · Current project -->
-      <div id="scene-4" class="scene" style="flex-direction: column; justify-content: center; padding: 0 140px;">
-        <div id="s4-title" style="font-size: 64px; font-weight: 800; margin-bottom: 64px;">Probabilité de défaut</div>
-        <div style="display: flex; align-items: center; justify-content: space-between;">
-          <div id="s4-b0" style="padding: 32px 44px; border-radius: 20px; background: var(--card); border: 3px solid var(--border); font-size: 40px; font-weight: 800;">API INPI</div>
-          <div style="width: 90px;"><div id="s4-a0" style="height: 6px; background: var(--saffron); border-radius: 3px;"></div></div>
-          <div id="s4-b1" style="padding: 32px 44px; border-radius: 20px; background: var(--card); border: 3px solid var(--border); font-size: 40px; font-weight: 800;">Databricks</div>
-          <div style="width: 90px;"><div id="s4-a1" style="height: 6px; background: var(--saffron); border-radius: 3px;"></div></div>
-          <div id="s4-b2" style="padding: 32px 44px; border-radius: 20px; background: var(--saffron); border: 3px solid var(--saffron); color: var(--bg); font-size: 40px; font-weight: 800;">Modèle PD</div>
-          <div style="width: 90px;"><div id="s4-a2" style="height: 6px; background: var(--saffron); border-radius: 3px;"></div></div>
-          <div id="s4-b3" style="padding: 32px 44px; border-radius: 20px; background: var(--card); border: 3px solid var(--border); font-size: 40px; font-weight: 800;">Métier</div>
-        </div>
-        <div id="s4-bar" style="margin-top: 90px;">
-          <div style="height: 24px; width: 100%; border-radius: 12px; background: linear-gradient(90deg, var(--green) 0%, var(--saffron) 50%, var(--red) 100%); position: relative;">
-            <div id="s4-marker" style="position: absolute; top: -14px; width: 52px; height: 52px; border-radius: 50%; background: var(--text); border: 6px solid var(--bg); box-shadow: 0 4px 20px rgba(0,0,0,0.6); transform: translateX(-50%);"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SCENE 5: 0:47 - 1:00 · What I bring -->
-      <div id="scene-5" class="scene" style="flex-direction: column; justify-content: center;">
-        <div id="s5-title" style="font-size: 72px; font-weight: 800; margin-bottom: 56px;">Pas seulement l'outil.</div>
-        <div style="display: flex; gap: 28px; margin-bottom: 32px;">
-          <div id="s5-r1-0" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--saffron); color: var(--saffron); font-size: 42px; font-weight: 700;">Thaï</div>
-          <div id="s5-r1-1" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--saffron); color: var(--saffron); font-size: 42px; font-weight: 700;">English</div>
-          <div id="s5-r1-2" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--saffron); color: var(--saffron); font-size: 42px; font-weight: 700;">Français</div>
-        </div>
-        <div style="display: flex; gap: 28px;">
-          <div id="s5-r2-0" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--border); font-size: 42px; font-weight: 700;">Thaïlande</div>
-          <div id="s5-r2-1" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--border); font-size: 42px; font-weight: 700;">Japon</div>
-          <div id="s5-r2-2" style="padding: 22px 48px; border-radius: 999px; background: var(--card); border: 2px solid var(--border); font-size: 42px; font-weight: 700;">France</div>
-        </div>
-      </div>
-
-      <!-- SCENE 6: 1:00 - 1:13 · My method -->
-      <div id="scene-6" class="scene" style="flex-direction: column; align-items: center; justify-content: center;">
-        <div style="display: flex; align-items: center; gap: 32px; font-size: 52px; font-weight: 700; margin-bottom: 60px;">
-          <span style="color: var(--muted);">Besoin flou</span>
-          <span id="s6-arrow" style="color: var(--saffron);">→</span>
-          <span id="s6-precis" style="color: var(--saffron);">Indicateur précis</span>
-        </div>
-        <div id="s6-dots-stage" style="width: 400px; height: 260px; position: relative; display: flex; align-items: center; justify-content: center;">
-          <div id="s6-dots-container" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"></div>
-          <div id="s6-tile" style="width: 320px; height: 200px; border-radius: 24px; background: var(--card); border: 4px solid var(--saffron); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(245,158,11,0.2);">
-            <svg width="200" height="90" viewBox="0 0 200 90" fill="none">
-              <path d="M 15 75 L 70 50 L 125 60 L 185 15" stroke="#D9900F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="185" cy="15" r="9" fill="#D9900F" />
-            </svg>
-          </div>
-        </div>
-        <div id="s6-quote" style="margin-top: 64px; font-size: 60px; font-weight: 800; font-style: italic;">« Utilisé ou abandonné. »</div>
-      </div>
-
-      <!-- SCENE 7: 1:13 - 1:20 · Credentials -->
-      <div id="scene-7" class="scene" style="flex-direction: column; justify-content: center; padding: 0 220px; gap: 32px;">
-        <div id="s7-r0" style="background: var(--card); border-left: 8px solid var(--saffron); padding: 28px 48px; border-radius: 16px; font-size: 48px; font-weight: 700;">M1 MIADS · IAE Lille</div>
-        <div id="s7-r1" style="background: var(--card); border-left: 8px solid var(--saffron); padding: 28px 48px; border-radius: 16px; font-size: 48px; font-weight: 700;">Power BI · DAX · SQL</div>
-        <div id="s7-r2" style="background: var(--card); border-left: 8px solid var(--saffron); padding: 28px 48px; border-radius: 16px; font-size: 48px; font-weight: 700;">Lille · mobile métropole</div>
-      </div>
-
-      <!-- SCENE 8: 1:20 - 1:30 · Call to action -->
-      <div id="scene-8" class="scene" style="flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-        <div id="s8-q" style="font-size: 68px; font-weight: 700;">Des données inexploitées ?</div>
-        <div id="s8-parlons" style="font-size: 96px; font-weight: 900; color: var(--saffron); margin-top: 12px;">Parlons-en.</div>
-        <div id="s8-merci" style="margin-top: 48px; font-size: 36px; font-weight: 500; color: var(--muted);">Merci</div>
-      </div>
-
+  <!-- 3 · 9–15  SIX YEARS + TOOLS -->
+  <section class="scene ink grain" data-t="9,15">
+    <p class="serif abs sig" style="left:100px;top:40px;font-size:620px;line-height:1" data-t="9.15,15" data-a="slam">6</p>
+    <p class="serif abs" style="left:520px;top:200px;font-size:150px">
+      <span class="clip"><span style="display:block" data-t="9.4,15" data-a="slam" data-en="years">ans</span></span>
+    </p>
+    <p class="abs" style="left:528px;top:370px;font:500 42px/1.25 var(--sans);max-width:900px" data-t="9.9,15" data-a="rise"
+       data-en="making data speak, from Bangkok to Lille.">à faire parler les données, de Bangkok à Lille.</p>
+    <p class="eyebrow abs muted" style="left:528px;top:600px" data-t="10.6,15" data-a="rise" data-en="Every day with">Au quotidien avec</p>
+    <div class="abs serif" style="left:520px;top:640px;width:1000px;height:170px;font-size:150px">
+      <span class="tool" data-t="11,11.9" data-a="flip">Power BI</span>
+      <span class="tool" data-t="11.9,12.6" data-a="flip">DAX</span>
+      <span class="tool" data-t="12.6,13.3" data-a="flip">SQL</span>
+      <span class="tool" data-t="13.3,14" data-a="flip">Databricks</span>
+      <span class="tool sig" data-t="14,15" data-a="flip">Python</span>
     </div>
-  </div>
+  </section>
 
-  <!-- Player Controls -->
-  <p id="rotate-hint">&#8635;&nbsp; Tournez votre téléphone pour agrandir la présentation</p>
-  <div id="controls">
-    <button id="play-btn">▶ Play</button>
-    <input type="range" id="scrubber" min="0" max="90" step="0.033" value="0" />
-    <span id="time-display">0:00 / 1:30</span>
-    <span id="scene-label">Scene 1 · Intro</span>
-    <label class="file-btn secondary-btn">
-      🎵 Audio VO
-      <input type="file" id="audio-input" accept="audio/*" style="display:none" />
-    </label>
-    <button id="fs-btn" class="secondary-btn">⛶ Plein écran</button>
-  </div>
+  <!-- 4 · 15–23  NUAGE RETAIL -->
+  <section class="scene paper" data-t="15,23">
+    <p class="eyebrow abs sig" style="left:110px;top:110px" data-t="15.15,23" data-a="rise" data-en="Project · Power BI">Projet · Power BI</p>
+    <p class="serif abs" style="left:110px;top:160px;font-size:104px;width:640px">
+      <span class="clip"><span style="display:block" data-t="15.35,23" data-a="slam" data-en="Do promotions">Les promos</span></span>
+      <span class="clip"><span style="display:block" data-t="15.55,23" data-a="slam" data-en="pay off?">sont-elles</span></span>
+      <span class="clip"><span style="display:block" data-t="15.75,23" data-a="slam" data-en="&nbsp;">rentables ?</span></span>
+    </p>
+    <p class="abs muted" style="left:114px;top:520px;font:500 28px/1.35 var(--sans);width:560px" data-t="16.3,18.1" data-a="rise"
+       data-en="40 stores · 117,000 sales rows · a 4-page Power BI report">40 magasins · 117 000 lignes de ventes · un rapport Power BI de 4 pages</p>
+    <div class="abs" style="left:110px;top:505px;display:flex;gap:70px">
+      <div class="stat" data-t="18.3,23" data-a="rise"><b style="font-size:150px">+27 %</b><span data-en="units per promo day">d'unités par jour de promo</span></div>
+    </div>
+    <div class="abs" style="left:110px;top:752px" data-t="19.2,23" data-a="rise">
+      <p style="font:600 46px/1.1 var(--sans)"><span class="sig">−4,7 %</span> <span data-en="of margin">de marge</span></p>
+    </div>
+    <div class="shot abs" style="left:800px;top:130px;width:700px;height:405px" data-t="15.5,18.3" data-a="zoom"><img src="nuage-synthese.jpg" alt=""></div>
+    <div class="shot abs" style="left:800px;top:130px;width:700px;height:405px" data-t="18.1,23" data-a="zoom"><img src="nuage-promos.jpg" alt=""></div>
+    <p class="serif abs" style="left:800px;top:600px;font-size:68px;width:700px;font-style:italic" data-t="20.4,23" data-a="rise"
+       data-en="Promotions buy volume, not value.">La promo achète du volume, pas de la valeur.</p>
+  </section>
 
-  <audio id="vo-audio"></audio>
+  <!-- 5 · 23–29  oXya -->
+  <section class="scene ink grain" data-t="23,29">
+    <p class="eyebrow abs muted" style="left:110px;top:110px" data-t="23.15,29" data-a="rise" data-en="Data engineer · oXya, Hitachi group">Data engineer · oXya, groupe Hitachi</p>
+    <div class="abs" style="left:110px;top:230px;display:flex;gap:90px">
+      <div class="stat" data-t="23.45,29" data-a="slam"><b>30+</b><span data-en="Power BI dashboards">tableaux de bord Power BI</span></div>
+      <div class="stat" data-t="24.25,29" data-a="slam"><b>200+</b><span data-en="users">utilisateurs</span></div>
+      <div class="stat" data-t="25.05,29" data-a="slam"><b class="sig">−40 %</b><span data-en="reporting lead time">de délais de reporting</span></div>
+    </div>
+    <div class="rule abs" style="left:110px;top:620px;width:1380px;height:2px;background:rgba(244,242,235,.25)" data-t="25.8,29" data-a="wipe"></div>
+    <p class="serif abs" style="left:110px;top:670px;font-size:92px" data-t="26.1,29" data-a="rise"
+       data-en="A 12-domain data warehouse on SAP ERP.">Un Data Warehouse de 12 domaines sur SAP ERP.</p>
+  </section>
 
-  <script>
-    // --- Responsive 1920x1080 Scaling ---
-    const viewport = document.getElementById('viewport');
-    const stage = document.getElementById('stage');
-    function resizeStage() {
-      const scale = viewport.clientWidth / 1920;
-      stage.style.transform = `scale(${scale})`;
-    }
-    window.addEventListener('resize', resizeStage);
-    resizeStage();
+  <!-- 6 · 29–35  MONTAGE -->
+  <section class="scene paper" data-t="29,35">
+    <p class="eyebrow abs sig" style="left:110px;top:110px" data-t="29.1,35" data-a="rise" data-en="And also">Et aussi</p>
+    <div class="shot abs" style="left:110px;top:190px;width:840px;height:560px" data-t="29.2,31.1" data-a="zoom"><img src="scm-oee.jpg" alt=""></div>
+    <div class="shot abs" style="left:110px;top:190px;width:840px;height:560px" data-t="31,33.1" data-a="zoom"><img src="pd-pipeline.svg" alt="" style="object-position:center"></div>
+    <div class="shot abs" style="left:110px;top:190px;width:840px;height:560px" data-t="33,35" data-a="zoom"><img src="shiny-kpis.png" alt=""></div>
+    <div class="abs" style="left:1020px;top:260px;width:500px">
+      <div class="abs" data-t="29.4,31.1" data-a="rise"><p class="serif" style="font-size:180px">34</p><p style="font:500 34px/1.25 var(--sans)" data-en="supply-chain reports · SAP BusinessObjects">rapports supply chain · SAP BusinessObjects</p></div>
+      <div class="abs" data-t="31.2,33.1" data-a="rise"><p class="serif" style="font-size:180px">16</p><p style="font:500 34px/1.25 var(--sans)" data-en="companies scored for default · Databricks">entreprises scorées · risque de défaut · Databricks</p></div>
+      <div class="abs" data-t="33.2,35" data-a="rise"><p class="serif sig" style="font-size:180px">5×</p><p style="font:500 34px/1.25 var(--sans)" data-en="Champions basket vs the rest · R / Shiny">panier des Champions · segmentation RFM · R / Shiny</p></div>
+    </div>
+  </section>
 
-    // --- Create 15 Drifting Dots for Scene 6 ---
-    const dotsContainer = document.getElementById('s6-dots-container');
-    const DOTS = Array.from({ length: 15 }).map((_, i) => {
-      const el = document.createElement('div');
-      el.style.cssText = 'position:absolute;width:18px;height:18px;border-radius:50%;background:#D9900F;opacity:.45;';
-      dotsContainer.appendChild(el);
-      return {
-        el,
-        angle: (i / 15) * Math.PI * 2,
-        radius: 220 + (i % 3) * 90,
-        speed: 0.9 + (i % 4) * 0.3,
-      };
-    });
+  <!-- 7 · 35–40.5  WHAT I'M LOOKING FOR -->
+  <section class="scene green grain" data-t="35,40.5">
+    <p class="eyebrow abs" style="left:110px;top:120px;opacity:.75" data-t="35.15,40.5" data-a="rise" data-en="What I'm looking for">Ce que je cherche</p>
+    <p class="serif abs" style="left:110px;top:190px;font-size:140px;width:1400px">
+      <span class="clip"><span style="display:block" data-t="35.4,40.5" data-a="slam" data-en="A 4–6 month internship">Un stage de 4 à 6 mois</span></span>
+      <span class="clip"><span style="display:block;font-style:italic;color:var(--accent-soft)" data-t="35.9,40.5" data-a="slam" data-en="or work-study.">ou une alternance.</span></span>
+    </p>
+    <div class="abs" style="left:116px;top:600px;display:flex;gap:18px;flex-wrap:wrap;width:1400px">
+      <span class="pill" data-t="36.8,40.5" data-a="pop" data-en="3 days a week or full-time">3 j/semaine ou temps plein</span>
+      <span class="pill" data-t="37.1,40.5" data-a="pop">Lille · Paris · Lyon</span>
+      <span class="pill" data-t="37.4,40.5" data-a="pop">M1 MIADS · IAE Lille</span>
+    </div>
+  </section>
 
-    // --- Math & Easing Helpers ---
-    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-    const remap = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
-    const easeOutBack = (x) => {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-    };
-    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
-    const easeInOutCubic = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const springPop = (t, start, dur = 0.45) => easeOutBack(remap(t, start, start + dur));
-    const smoothFade = (t, start, dur = 0.4) => easeOutCubic(remap(t, start, start + dur));
+  <!-- 8 · 40.5–45  END CARD -->
+  <section class="scene paper" data-t="40.5,999" id="end">
+    <div class="abs" style="left:110px;top:130px;width:360px;height:540px;overflow:hidden;border-radius:6px" data-t="40.6,999" data-a="reveal">
+      <img src="photo.jpg" alt="Portrait de Phichet Phuangkaeo" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)">
+    </div>
+    <p class="serif abs" style="left:560px;top:150px;font-size:150px">
+      <span class="clip"><span style="display:block" data-t="40.8,999" data-a="slam">Phichet</span></span>
+      <span class="clip"><span style="display:block" data-t="41,999" data-a="slam">Phuangkaeo</span></span>
+    </p>
+    <p class="abs" style="left:566px;top:470px;font:500 34px/1.3 var(--sans);width:920px" data-t="41.4,999" data-a="rise"
+       data-en="Data Analyst / BI · I turn a fuzzy need into a precise KPI.">Data Analyst / BI · je transforme un besoin flou en indicateur précis.</p>
+    <div class="cta abs" style="left:566px;top:590px;width:960px" data-t="41.9,999" data-a="rise" id="cta">
+      <a class="btn" href="cv-phichet-phuangkaeo.pdf" target="_blank" rel="noopener" data-en="Download the CV">Télécharger le CV</a>
+      <a class="btn ghost" href="mailto:phichet.phuangkaeo@outlook.com" data-en="Get in touch">Me contacter</a>
+      <a class="btn ghost" href="index.html" data-en="See the portfolio">Voir le portfolio</a>
+    </div>
+    <p class="abs muted" style="left:566px;top:770px;font:500 24px/1 var(--sans)" data-t="42.4,999" data-a="rise">phichet.phuangkaeo@outlook.com · +33 7 66 08 95 58</p>
+  </section>
 
-    // --- Scene Definitions ---
-    const SCENES = [
-      { id: 'scene-1', start: 0, end: 5, name: 'Scene 1 · Intro' },
-      { id: 'scene-2', start: 5, end: 19, name: 'Scene 2 · Recherche' },
-      { id: 'scene-3', start: 19, end: 36, name: 'Scene 3 · Expérience' },
-      { id: 'scene-4', start: 36, end: 47, name: 'Scene 4 · Projet PD' },
-      { id: 'scene-5', start: 47, end: 60, name: 'Scene 5 · Valeur ajoutée' },
-      { id: 'scene-6', start: 60, end: 73, name: 'Scene 6 · Méthode' },
-      { id: 'scene-7', start: 73, end: 80, name: 'Scene 7 · Parcours' },
-      { id: 'scene-8', start: 80, end: 90.01, name: 'Scene 8 · Contact' },
-    ];
+</div>
+</div>
 
-    function renderAtTime(t) {
-      // Activate current scene
-      let currentScene = SCENES[0];
-      for (const s of SCENES) {
-        const el = document.getElementById(s.id);
-        if (t >= s.start && t < s.end) {
-          el.classList.add('active');
-          currentScene = s;
-        } else {
-          el.classList.remove('active');
-        }
+<div id="controls">
+  <a href="index.html" aria-label="Retour au site"><span aria-hidden="true">←</span> <span class="wide" data-en="Back to the site">Retour au site</span></a>
+  <button id="play" type="button" aria-label="Lecture">▶</button>
+  <button id="replay" type="button" class="wide" data-en="Replay">Revoir</button>
+  <input id="scrub" type="range" min="0" max="45" step="0.01" value="0" aria-label="Position dans la vidéo">
+  <span id="time">0:00 / 0:45</span>
+</div>
+<p id="rotate" data-en="↻ Turn your phone sideways for a bigger view">↻ Tournez votre téléphone pour agrandir la présentation</p>
+
+<script>
+(function(){
+  var DUR = 45;
+  var stage = document.getElementById('stage');
+  var vp = document.getElementById('viewport');
+  var scrub = document.getElementById('scrub'), playBtn = document.getElementById('play');
+  var timeEl = document.getElementById('time');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language: same choice as the site (pp-lang), or ?lang=en */
+  var lang = 'fr';
+  try { lang = localStorage.getItem('pp-lang') || 'fr'; } catch(e){}
+  var q = /[?&]lang=(fr|en)/.exec(location.search); if (q) lang = q[1];
+  if (lang === 'en') {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-en]').forEach(function(el){ el.innerHTML = el.getAttribute('data-en'); });
+    playBtn.setAttribute('aria-label','Play');
+  }
+
+  /* fit the 1600×900 stage to the window, leaving room for the controls */
+  function fit(){
+    var vv = window.visualViewport;
+    var W = Math.min(window.innerWidth, document.documentElement.clientWidth || 1e9, vv ? vv.width : 1e9);
+    var Hh = Math.min(window.innerHeight, vv ? vv.height : 1e9);
+    var w = W - 24, h = Hh - 110;
+    var k = Math.max(0.15, Math.min(w/1600, h/900));
+    document.documentElement.style.setProperty('--k', k);
+  }
+  window.addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
+
+  /* every timed element: data-t="in,out", data-a = animation */
+  var els = [].slice.call(stage.querySelectorAll('[data-t]')).map(function(el){
+    var p = el.getAttribute('data-t').split(',').map(Number);
+    return { el: el, a: el.getAttribute('data-a') || 'fade', tin: p[0], tout: p[1], scene: el.classList.contains('scene') };
+  });
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function out3(x){ return 1 - Math.pow(1 - x, 3); }
+  function outBack(x){ var c = 1.6; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); }
+
+  function render(t){
+    for (var i = 0; i < els.length; i++){
+      var o = els[i], el = o.el, s = el.style;
+      if (o.scene){
+        var on = t >= o.tin && t < o.tout;
+        el.classList.toggle('on', on);
+        var fin = clamp((t - o.tin) / 0.25);
+        s.opacity = on ? (o.tin === 0 ? 1 : fin) : 0;
+        continue;
       }
-      document.getElementById('scene-label').textContent = currentScene.name;
-
-      // Local scene time
-      const st = t - currentScene.start;
-
-      // SCENE 1 (0 - 5s)
-      if (currentScene.id === 'scene-1') {
-        const l1 = smoothFade(st, 0.15, 0.5);
-        const l2 = smoothFade(st, 0.55, 0.5);
-        const ul = easeOutCubic(remap(st, 0.9, 2.1));
-        const sub = smoothFade(st, 1.5, 0.5);
-
-        const el1 = document.getElementById('s1-line1');
-        el1.style.transform = `translateY(${(1 - l1) * 120}px)`;
-        el1.style.opacity = l1;
-
-        const el2 = document.getElementById('s1-line2');
-        el2.style.transform = `translateY(${(1 - l2) * 120}px)`;
-        el2.style.opacity = l2;
-
-        document.getElementById('s1-underline').style.width = `${780 * ul}px`;
-
-        const elSub = document.getElementById('s1-sub');
-        elSub.style.opacity = sub;
-        elSub.style.transform = `translateY(${(1 - sub) * 20}px)`;
-      }
-
-      // SCENE 2 (5 - 19s)
-      if (currentScene.id === 'scene-2') {
-        [0.3, 1.4, 2.5, 3.6].forEach((delay, idx) => {
-          const p = springPop(st, delay);
-          const f = smoothFade(st, delay);
-          const el = document.getElementById(`s2-f${idx}`);
-          el.style.opacity = f;
-          el.style.transform = `translateY(${(1 - f) * 30}px) scale(${0.9 + 0.1 * p})`;
-        });
-
-        for (let i = 0; i < 5; i++) {
-          const dp = springPop(st, 5.2 + i * 0.22);
-          const df = smoothFade(st, 5.2 + i * 0.22, 0.25);
-          const dEl = document.getElementById(`s2-d${i}`);
-          dEl.style.opacity = df;
-          dEl.style.transform = `scale(${dp})`;
-        }
-
-        // At 0:15 global -> 10s local
-        const pillP = springPop(st, 10.0);
-        const pillF = smoothFade(st, 10.0);
-        const pillEl = document.getElementById('s2-pill');
-        pillEl.style.opacity = pillF;
-        pillEl.style.transform = `scale(${0.85 + 0.15 * pillP})`;
-      }
-
-      // SCENE 3 (19 - 36s)
-      if (currentScene.id === 'scene-3') {
-        const p5 = springPop(st, 0.2, 0.55);
-        document.getElementById('s3-5ans').style.transform = `scale(${p5})`;
-
-        const lineW = easeInOutCubic(remap(st, 1.1, 2.6));
-        document.getElementById('s3-line').style.width = `${lineW * 100}%`;
-        document.getElementById('s3-france').style.opacity = lineW;
-
-        const cardF = smoothFade(st, 2.8, 0.6);
-        const cardEl = document.getElementById('s3-card');
-        cardEl.style.opacity = cardF;
-        cardEl.style.transform = `translateX(${(1 - cardF) * 120}px)`;
-
-        // 0:28 global = 9s local
-        const sapF = smoothFade(st, 9.0, 0.45);
-        const sapEl = document.getElementById('s3-sap');
-        sapEl.style.opacity = sapF;
-        sapEl.style.transform = `translateY(${(1 - sapF) * 20}px)`;
-
-        // 0:31 global = 12s local
-        const pbiF = smoothFade(st, 12.0, 0.5);
-        const pbiEl = document.getElementById('s3-pbi');
-        pbiEl.style.opacity = pbiF;
-        pbiEl.style.transform = `translateY(${(1 - pbiF) * 20}px)`;
-
-        const b1 = document.getElementById('s3-b1');
-        const b2 = document.getElementById('s3-b2');
-        const b3 = document.getElementById('s3-b3');
-        b1.setAttribute('y', 20 - 8 * pbiF); b1.setAttribute('height', 8 * pbiF);
-        b2.setAttribute('y', 20 - 13 * pbiF); b2.setAttribute('height', 13 * pbiF);
-        b3.setAttribute('y', 20 - 18 * pbiF); b3.setAttribute('height', 18 * pbiF);
-      }
-
-      // SCENE 4 (36 - 47s)
-      if (currentScene.id === 'scene-4') {
-        const tf = smoothFade(st, 0.15);
-        document.getElementById('s4-title').style.opacity = tf;
-
-        for (let i = 0; i < 4; i++) {
-          const bf = smoothFade(st, 0.8 + i * 0.9, 0.35);
-          const bp = springPop(st, 0.8 + i * 0.9, 0.4);
-          const bEl = document.getElementById(`s4-b${i}`);
-          bEl.style.opacity = bf;
-          bEl.style.transform = `scale(${0.85 + 0.15 * bp})`;
-
-          if (i < 3) {
-            const aw = easeOutCubic(remap(st, 1.25 + i * 0.9, 1.7 + i * 0.9));
-            document.getElementById(`s4-a${i}`).style.width = `${aw * 100}%`;
-          }
-        }
-
-        const barF = smoothFade(st, 4.5, 0.6);
-        document.getElementById('s4-bar').style.opacity = barF;
-
-        const markerPos = 15 + 57 * easeInOutCubic(remap(st, 5.0, 8.5));
-        document.getElementById('s4-marker').style.left = `${markerPos}%`;
-      }
-
-      // SCENE 5 (47 - 60s)
-      if (currentScene.id === 'scene-5') {
-        document.getElementById('s5-title').style.opacity = smoothFade(st, 0.2);
-        for (let i = 0; i < 3; i++) {
-          const p1 = springPop(st, 1.4 + i * 1.1);
-          const f1 = smoothFade(st, 1.4 + i * 1.1, 0.25);
-          const el1 = document.getElementById(`s5-r1-${i}`);
-          el1.style.opacity = f1;
-          el1.style.transform = `scale(${p1})`;
-
-          const p2 = springPop(st, 5.6 + i * 1.4);
-          const f2 = smoothFade(st, 5.6 + i * 1.4, 0.25);
-          const el2 = document.getElementById(`s5-r2-${i}`);
-          el2.style.opacity = f2;
-          el2.style.transform = `scale(${p2})`;
-        }
-      }
-
-      // SCENE 6 (60 - 73s)
-      if (currentScene.id === 'scene-6') {
-        const conv = easeInOutCubic(remap(st, 2.2, 4.2));
-        document.getElementById('s6-arrow').style.opacity = conv;
-        document.getElementById('s6-precis').style.opacity = conv;
-
-        DOTS.forEach((d) => {
-          const dx = Math.cos(d.angle + st * d.speed) * d.radius * (1 - conv);
-          const dy = Math.sin(d.angle + st * d.speed) * (d.radius * 0.6) * (1 - conv);
-          d.el.style.transform = `translate(${dx}px, ${dy}px)`;
-          d.el.style.opacity = (1 - conv * 0.9) * 0.5;
-        });
-
-        const tileP = springPop(st, 3.8, 0.5);
-        const tileF = smoothFade(st, 3.8, 0.35);
-        const tileEl = document.getElementById('s6-tile');
-        tileEl.style.opacity = tileF;
-        tileEl.style.transform = `scale(${tileP})`;
-
-        // 1:08 global = 8s local
-        const qf = smoothFade(st, 8.0, 0.7);
-        const qEl = document.getElementById('s6-quote');
-        qEl.style.opacity = qf;
-        qEl.style.transform = `translateY(${(1 - qf) * 15}px)`;
-      }
-
-      // SCENE 7 (73 - 80s)
-      if (currentScene.id === 'scene-7') {
-        for (let i = 0; i < 3; i++) {
-          // 1.5s apart
-          const rf = smoothFade(st, 0.3 + i * 1.5, 0.5);
-          const rEl = document.getElementById(`s7-r${i}`);
-          rEl.style.opacity = rf;
-          rEl.style.transform = `translateX(${(1 - rf) * -120}px)`;
-        }
-      }
-
-      // SCENE 8 (80 - 90s)
-      if (currentScene.id === 'scene-8') {
-        const qf = smoothFade(st, 0.3, 0.5);
-        document.getElementById('s8-q').style.opacity = qf;
-
-        const pf = smoothFade(st, 1.6, 0.5);
-        const pp = springPop(st, 1.6, 0.5);
-        const pEl = document.getElementById('s8-parlons');
-        pEl.style.opacity = pf;
-        pEl.style.transform = `scale(${0.9 + 0.1 * pp})`;
-
-        // 1:25 global = 5.0s local
-        const uf = smoothFade(st, 5.0, 0.35);
-        const up = springPop(st, 5.0, 0.45);
-        const uEl = document.getElementById('s8-url');
-        if (uEl) {
-          uEl.style.opacity = uf;
-          uEl.style.transform = `scale(${up})`;
-        }
-
-        document.getElementById('s8-merci').style.opacity = smoothFade(st, 6.5, 0.6);
+      var dIn = o.a === 'flip' ? 0.22 : o.a === 'slam' ? 0.55 : o.a === 'zoom' ? 0.6 : 0.5;
+      var dOut = o.a === 'flip' ? 0.18 : 0.25;
+      var pi = clamp((t - o.tin) / dIn);
+      var po = o.tout > 900 ? 0 : clamp((t - (o.tout - dOut)) / dOut);
+      if (t < o.tin || t >= o.tout){ s.opacity = 0; s.visibility = 'hidden'; continue; }
+      s.visibility = 'visible';
+      var e = out3(pi), op = Math.min(1, pi * 1.6) * (1 - po);
+      switch (o.a){
+        case 'slam':   s.transform = 'translateY(' + ((1-e)*105) + '%)'; s.opacity = (1 - po); break;
+        case 'rise':   s.transform = 'translateY(' + ((1-e)*40) + 'px)'; s.opacity = op; break;
+        case 'pop':    s.transform = 'scale(' + (0.6 + 0.4*outBack(pi)) + ')'; s.opacity = op; s.display = 'inline-block'; break;
+        case 'wipe':   s.transform = 'scaleX(' + e + ')'; s.opacity = 1 - po; break;
+        case 'flip':   s.transform = 'translateY(' + ((1-e)*60 - po*60) + 'px)'; s.opacity = op; break;
+        case 'zoom': {
+          var life = clamp((t - o.tin) / Math.max(0.1, o.tout - o.tin));
+          s.transform = 'scale(' + (0.94 + 0.06*e + 0.04*life) + ')'; s.opacity = op; break; }
+        case 'reveal': s.clipPath = 'inset(' + ((1-e)*100) + '% 0 0 0)'; s.opacity = 1; break;
+        default:       s.opacity = op;
       }
     }
+    document.getElementById('cta').style.pointerEvents = t >= 42 ? 'auto' : 'none';
+    scrub.value = t;
+    var sec = Math.floor(t);
+    timeEl.textContent = '0:' + String(sec).padStart(2,'0') + ' / 0:45';
+  }
 
-    // --- Playback Engine ---
-    let isPlaying = false;
-    let currentTime = 0;
-    let lastTimestamp = null;
-    const playBtn = document.getElementById('play-btn');
-    const scrubber = document.getElementById('scrubber');
-    const timeDisplay = document.getElementById('time-display');
-    const voAudio = document.getElementById('vo-audio');
-    let hasAudio = false;
+  var t = 0, playing = false, last = 0;
+  function frame(now){
+    if (!playing) return;
+    var dt = (now - last) / 1000; last = now;
+    t = Math.min(DUR, t + dt);
+    render(t);
+    if (t >= DUR){ setPlaying(false); return; }
+    requestAnimationFrame(frame);
+  }
+  function setPlaying(v){
+    if (v && t >= DUR) t = 0;
+    playing = v;
+    playBtn.textContent = v ? '❚❚' : '▶';
+    playBtn.setAttribute('aria-label', v ? (lang==='en'?'Pause':'Pause') : (lang==='en'?'Play':'Lecture'));
+    if (v){ last = performance.now(); requestAnimationFrame(frame); }
+  }
+  playBtn.addEventListener('click', function(){ setPlaying(!playing); });
+  document.getElementById('replay').addEventListener('click', function(){ t = 0; render(0); setPlaying(true); });
+  scrub.addEventListener('input', function(){ t = parseFloat(scrub.value); render(t); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === ' ' && e.target === document.body){ e.preventDefault(); setPlaying(!playing); }
+    if (e.key === 'ArrowRight'){ t = Math.min(DUR, t + 3); render(t); }
+    if (e.key === 'ArrowLeft'){ t = Math.max(0, t - 3); render(t); }
+  });
+  /* tap the picture to play / pause */
+  vp.addEventListener('click', function(e){ if (!e.target.closest('a')) setPlaying(!playing); });
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
+  /* ?t=12 opens at a given second (handy for checking a scene) */
+  var qt = /[?&]t=([\d.]+)/.exec(location.search);
+  if (qt) t = Math.min(DUR, parseFloat(qt[1]));
 
-    function tick(timestamp) {
-      if (!lastTimestamp) lastTimestamp = timestamp;
-      const dt = (timestamp - lastTimestamp) / 1000;
-      lastTimestamp = timestamp;
-
-      if (isPlaying) {
-        if (hasAudio && !voAudio.paused) {
-          currentTime = voAudio.currentTime;
-        } else {
-          currentTime += dt;
-        }
-
-        if (currentTime >= 90) {
-          currentTime = 90;
-          pause();
-        }
-        scrubber.value = currentTime;
-        timeDisplay.textContent = `${formatTime(currentTime)} / 1:30`;
-        renderAtTime(currentTime);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    function play() {
-      if (currentTime >= 90) currentTime = 0;
-      isPlaying = true;
-      lastTimestamp = null;
-      playBtn.textContent = '⏸ Pause';
-      if (hasAudio) {
-        voAudio.currentTime = currentTime;
-        voAudio.play();
-      }
-    }
-
-    function pause() {
-      isPlaying = false;
-      playBtn.textContent = '▶ Play';
-      if (hasAudio) voAudio.pause();
-    }
-
-    playBtn.addEventListener('click', () => (isPlaying ? pause() : play()));
-
-    scrubber.addEventListener('input', (e) => {
-      currentTime = parseFloat(e.target.value);
-      if (hasAudio) voAudio.currentTime = currentTime;
-      timeDisplay.textContent = `${formatTime(currentTime)} / 1:30`;
-      renderAtTime(currentTime);
-    });
-
-    // Load Local VO Audio
-    document.getElementById('audio-input').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        voAudio.src = URL.createObjectURL(file);
-        hasAudio = true;
-        currentTime = 0;
-        play();
-      }
-    });
-
-    // Authoring tools and fullscreen support
-    if (/[?&]vo\b/.test(location.search)) document.body.classList.add('authoring');
-    const fsOK = document.fullscreenEnabled && document.documentElement.requestFullscreen;
-    if (!fsOK) document.body.classList.add('no-fs');
-
-    // Fullscreen & Auto-hide UI
-    let uiTimeout;
-    document.getElementById('fs-btn').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
-      } else {
-        document.exitFullscreen();
-      }
-    });
-
-    function wakeUI() {
-      document.body.classList.remove('hide-ui');
-      clearTimeout(uiTimeout);
-      if (isPlaying) {
-        uiTimeout = setTimeout(() => document.body.classList.add('hide-ui'), 2200);
-      }
-    }
-    window.addEventListener('mousemove', wakeUI);
-    window.addEventListener('touchstart', wakeUI, { passive: true });
-    playBtn.addEventListener('click', wakeUI);
-
-    // Keyboard shortcuts (Space = Play/Pause)
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        isPlaying ? pause() : play();
-      }
-    });
-
-    // Initial render
-    renderAtTime(0);
-    requestAnimationFrame(tick);
-  </script>
+  if (reduce && !qt){ t = DUR; render(t); }            /* reduced motion: show the end card, play on request */
+  else {
+    render(t);
+    var go = function(){ if (!qt) setTimeout(function(){ setPlaying(true); }, 350); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  }
+})();
+</script>
 </body>
 </html>
