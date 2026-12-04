@@ -26,7 +26,7 @@ window.__I18N__ = {
   "facts.study.v": "M1 MIADS, IAE Lille · 2026–2028",
 
   "parcours.eyebrow": "Journey",
-  "parcours.title": "Nine years making data speak",
+  "parcours.title": "Six years making data speak",
   "parcours.lead": "From Bangkok to Lille: from operational reports to executive steering. Always the same question — who uses it, and to decide what?",
 
   "job1.when": "Feb.–Jul. 2026",
