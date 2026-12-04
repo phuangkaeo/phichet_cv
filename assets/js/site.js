@@ -43,7 +43,33 @@
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
     );
-    revealables.forEach(function (el) { revealIO.observe(el); });
+    revealables.forEach(function (el) {
+      /* A [data-clip] element starts fully clipped, so its own visible area is 0
+         and the threshold is never reached in Chromium. Watch its parent instead
+         and reveal the clipped child when the parent comes into view. */
+      if (el.hasAttribute("data-clip") && el.parentElement) {
+        var parent = el.parentElement;
+        var clipIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            el.classList.add("is-in");
+            clipIO.disconnect();
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+        clipIO.observe(parent);
+      } else {
+        revealIO.observe(el);
+      }
+    });
+    /* Failsafe: anything still hidden after load + 4 s gets shown. */
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        doc.querySelectorAll("[data-clip]:not(.is-in)").forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in");
+        });
+      }, 4000);
+    });
   }
 
   /* ----------------------------------------------------------------------
