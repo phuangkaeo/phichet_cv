@@ -1,386 +1,498 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phichet PHUANGKAEO — Stage Data / BI</title>
-<meta name="description" content="Phichet PHUANGKAEO — étudiant M1 MIADS (IAE Lille), recherche un stage Data / Business Intelligence de 4 à 6 mois ou une alternance, à Lille, Paris ou Lyon.">
+<title>Phichet Phuangkaeo — Data Analyst / BI · Stage ou alternance</title>
+<meta name="description" content="Portfolio de Phichet Phuangkaeo, Data Analyst / BI à Lille. Power BI, SQL, Databricks, Python. Disponible pour un stage de 4 à 6 mois ou une alternance.">
+<meta name="theme-color" content="#f4f2eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phichet Phuangkaeo — Data Analyst / BI">
+<meta property="og:description" content="Je transforme un besoin flou en indicateur précis : clair, suivi, utilisé.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="box-logo.css">
+<script>
+  /* Pick the language before first paint so English never flashes French. */
+  document.documentElement.classList.add('js');
+  try {
+    var l = localStorage.getItem('pp-lang');
+    if (l === 'en' || l === 'fr') document.documentElement.setAttribute('data-lang', l);
+  } catch (e) {}
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains('i18n-ready')) {
+      document.documentElement.setAttribute('data-lang', 'fr');
+    }
+  }, 1500);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Phichet Phuangkaeo",
+  "jobTitle": "Data Analyst / BI",
+  "email": "mailto:phichet.phuangkaeo@outlook.com",
+  "telephone": "+33766089558",
+  "address": { "@type": "PostalAddress", "addressLocality": "Lille", "addressCountry": "FR" },
+  "sameAs": ["https://www.linkedin.com/in/phichet-p"],
+  "knowsLanguage": ["th", "en", "fr", "zh"],
+  "alumniOf": ["IAE Lille — Université de Lille", "NIDA Bangkok"]
+}
+</script>
 </head>
 <body>
 
-<div class="bar" id="bar">
-  <div class="bar-left">
-  <div class="huyml" data-huyml data-href="index.html" role="link" tabindex="0" aria-label="Accueil" title="Accueil"></div>
-  <div class="bar-id">
-    <span>Phichet PHUANGKAEO</span>
-  </div>
-  </div>
-  <div class="bar-right">
-  <nav class="bar-nav" aria-label="Sections">
-    <a href="#parcours" data-fr="Parcours" data-en="Experience">Parcours</a>
-    <a href="#projets" data-fr="Projets" data-en="Projects">Projets</a>
-    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
-  </nav>
-  <a class="bar-cv" href="cv-phichet-phuangkaeo.pdf" download data-fr="CV" data-en="CV">CV</a>
-  <div class="lang" role="group" aria-label="Langue">
-    <button id="btn-fr" aria-pressed="true">FR</button><i>/</i><button id="btn-en" aria-pressed="false">EN</button>
-  </div>
-  </div>
-</div>
+<div class="progress" aria-hidden="true"></div>
 
-<div class="backdrop" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__in">
+    <div class="huyml" data-huyml data-href="index.html" role="link" tabindex="0" aria-label="Accueil" title="Accueil"></div>
+    <a class="nav__brand" href="#top" aria-label="Phichet Phuangkaeo — haut de page">
+      Phichet Phuangkaeo
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="nav__link" href="#parcours" data-i18n="nav.parcours">Parcours</a>
+      <a class="nav__link" href="#competences" data-i18n="nav.competences">Compétences</a>
+      <a class="nav__link" href="#projets" data-i18n="nav.projets">Projets</a>
+      <a class="nav__link" href="#formation" data-i18n="nav.formation">Formation</a>
+      <a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang" data-lang-toggle type="button">
+      <span class="lang__opt" data-lang-opt="fr">FR</span><span class="lang__opt" data-lang-opt="en">EN</span>
+    </button>
+    <a class="nav__cv" href="cv-phichet-phuangkaeo.pdf" target="_blank" rel="noopener">
+      <span data-i18n="nav.cv">CV</span>
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.2"/></svg>
+    </a>
+  </div>
+</header>
 
-<div id="app">
-<main class="wrap">
+<main id="top">
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <p class="avail" data-fr="Disponible · Stage ou alternance · Lille, Paris, Lyon"
-           data-en="Available · Internship or work-study · Lille, Paris, Lyon">Disponible · Stage ou alternance · Lille, Paris, Lyon</p>
-        <p class="role lift" id="role" data-fr="Data Analyst / BI · M1 MIADS, IAE Lille"
-           data-en="Data Analyst / BI · M1 MIADS, IAE Lille">Data Analyst / BI · M1 MIADS, IAE Lille</p>
-        <h1 class="split"><span class="w">Phichet</span><span class="l2"><span class="w">PHUANGKAEO</span></span></h1>
-        <p class="lead lift" id="lead"
-           data-fr="Je transforme un besoin flou en indicateur précis : clair, suivi, utilisé."
-           data-en="I turn a vague need into a precise indicator: clear, tracked, actually used.">Je transforme un besoin flou en indicateur précis : clair, suivi, utilisé.</p>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__spot" aria-hidden="true"></div>
+    <div class="wrap">
+
+      <div class="hero__top">
+        <p class="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span data-i18n="hero.status">Disponible · Stage ou alternance</span>
+        </p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Data Analyst / BI · M1 MIADS, IAE Lille</p>
       </div>
-      <img class="portrait" id="portrait" src="photo.jpg" alt="Phichet Phuangkaeo">
-    </div>
 
-    <div class="trend" id="trend" aria-hidden="true">
-      <svg focusable="false"></svg>
-    </div>
+      <h1 class="hero__name display">
+        <span class="line" style="--i:0"><span data-i18n="hero.first">Phichet</span></span>
+        <span class="line" style="--i:1"><span data-i18n="hero.last">Phuangkaeo</span></span>
+      </h1>
 
-    <div class="actions">
-      <a class="btn btn-main" href="cv-phichet-phuangkaeo.pdf" download
-         data-fr="Télécharger le CV" data-en="Download the CV">Télécharger le CV</a>
-      <a class="btn btn-plain" href="mailto:phichet.phuangkaeo@outlook.com"
-         data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
-      <a class="btn-link" href="presentation.html"
-         data-fr="Voir la présentation vidéo →" data-en="Watch the video intro →">Voir la présentation vidéo →</a>
-    </div>
-  </div>
+      <div class="hero__grid">
+        <div class="hero__side">
+          <p class="hero__tag" data-i18n="hero.tag">Je transforme un besoin flou en <em>indicateur précis</em> : clair, suivi, utilisé.</p>
+          <div class="hero__cta">
+            <a class="btn" href="cv-phichet-phuangkaeo.pdf" target="_blank" rel="noopener">
+              <span data-i18n="hero.cv">Télécharger le CV</span>
+              <svg class="arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.3"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="mailto:phichet.phuangkaeo@outlook.com">
+              <span data-i18n="hero.mail">Me contacter</span>
+            </a>
+          </div>
+          <p class="hero__video"><a class="link-arrow" href="presentation.html"><span data-i18n="hero.video">Voir la présentation vidéo</span> <span aria-hidden="true">→</span></a></p>
+        </div>
 
-  <div class="facts">
-      <dl>
-        <dt data-fr="Recherche" data-en="Looking for">Recherche</dt>
-        <dd data-fr="Stage conventionné de 4 à 6 mois, ou alternance" data-en="4 to 6 month internship, or work-study">Stage conventionné de 4 à 6 mois, ou alternance</dd>
+        <figure class="hero__portrait" data-parallax="0.05">
+          <div class="hero__pic">
+            <span class="frame" aria-hidden="true"></span>
+            <img src="photo.jpg" alt="Portrait de Phichet Phuangkaeo" width="600" height="750">
+          </div>
+          <figcaption>Lille · 2026</figcaption>
+        </figure>
+      </div>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt data-i18n="facts.search.k">Recherche</dt>
+          <dd data-i18n="facts.search.v">Stage conventionné de 4 à 6 mois, ou alternance</dd>
+        </div>
+        <div class="fact">
+          <dt data-i18n="facts.rhythm.k">Rythme</dt>
+          <dd data-i18n="facts.rhythm.v">3 jours par semaine (lun.–mer.) ou temps plein</dd>
+        </div>
+        <div class="fact">
+          <dt data-i18n="facts.place.k">Lieu</dt>
+          <dd data-i18n="facts.place.v">Métropole lilloise, Paris, Lyon</dd>
+        </div>
+        <div class="fact">
+          <dt data-i18n="facts.study.k">Formation</dt>
+          <dd data-i18n="facts.study.v">M1 MIADS, IAE Lille · 2026–2028</dd>
+        </div>
       </dl>
-      <dl>
-        <dt data-fr="Rythme" data-en="Pattern">Rythme</dt>
-        <dd data-fr="3 jours par semaine (lun.–mer.) ou temps plein" data-en="3 days a week (Mon–Wed) or full-time">3 jours par semaine (lun.–mer.) ou temps plein</dd>
-      </dl>
-      <dl>
-        <dt data-fr="Lieu" data-en="Where">Lieu</dt>
-        <dd data-fr="Métropole lilloise, Paris, Lyon" data-en="Lille area, Paris, Lyon">Métropole lilloise, Paris, Lyon</dd>
-      </dl>
-      <dl>
-        <dt data-fr="Formation" data-en="Studying">Formation</dt>
-        <dd data-fr="M1 MIADS, IAE Lille" data-en="M1 MIADS, IAE Lille">M1 MIADS, IAE Lille</dd>
-      </dl>
+
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item">Power BI</span><span class="marquee__item">DAX</span><span class="marquee__item">SQL</span><span class="marquee__item">Databricks</span><span class="marquee__item">Python</span><span class="marquee__item">PySpark</span><span class="marquee__item">Power Query</span><span class="marquee__item">Tableau</span><span class="marquee__item">Azure Data Factory</span><span class="marquee__item">Talend</span><span class="marquee__item">Modélisation en étoile</span><span class="marquee__item">Gouvernance BI</span>
+    </div>
+    <div class="marquee__track">
+      <span class="marquee__item">Power BI</span><span class="marquee__item">DAX</span><span class="marquee__item">SQL</span><span class="marquee__item">Databricks</span><span class="marquee__item">Python</span><span class="marquee__item">PySpark</span><span class="marquee__item">Power Query</span><span class="marquee__item">Tableau</span><span class="marquee__item">Azure Data Factory</span><span class="marquee__item">Talend</span><span class="marquee__item">Modélisation en étoile</span><span class="marquee__item">Gouvernance BI</span>
+    </div>
   </div>
 
-  <!-- EXPERIENCE -->
-  <section id="parcours">
-    <div class="s-name" data-fr="Parcours" data-en="Experience">Parcours</div>
-    <div class="s-body">
-      <div class="job">
-        <div class="when" data-fr="févr.–juil. 2026, à distance" data-en="Feb–Jul 2026, remote">févr.–juil. 2026, à distance</div>
+  <!-- ================= PARCOURS ================= -->
+  <section class="section" id="parcours">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <div class="what" data-fr="Consultant BI, mission freelance" data-en="BI consultant, freelance assignment">Consultant BI, mission freelance</div>
-          <div class="where" data-fr="TGH Group, secteur assurance, Lille" data-en="TGH Group, insurance, Lille">TGH Group, secteur assurance, Lille</div>
-          <ul>
-            <li data-fr="Analyse des besoins Finance et Contrôle de gestion et définition des <b>KPI</b> associés."
-                data-en="Working out Finance and management-control requirements and defining the related <b>KPIs</b>.">Analyse des besoins Finance et Contrôle de gestion et définition des <b>KPI</b> associés.</li>
-            <li data-fr="Tableau de bord <b>Power BI</b> de suivi <b>CAPEX/OPEX</b> multi-entités avec <b>consolidation multi-devises</b>."
-                data-en="A multi-entity <b>CAPEX/OPEX</b> <b>Power BI</b> dashboard with <b>multi-currency consolidation</b>.">Tableau de bord <b>Power BI</b> de suivi <b>CAPEX/OPEX</b> multi-entités avec <b>consolidation multi-devises</b>.</li>
-            <li data-fr="Fiabilisation et vérification des données remontées par les filiales."
-                data-en="Checking and securing the figures sent up by the subsidiaries.">Fiabilisation et vérification des données remontées par les filiales.</li>
-            <li data-fr="Automatisation des traitements via <b>SQL</b>, <b>Power Query</b> et <b>Power Automate</b> pour réduire les délais de reporting."
-                data-en="Automating the processing with <b>SQL</b>, <b>Power Query</b> and <b>Power Automate</b> to shorten the reporting cycle.">Automatisation des traitements via <b>SQL</b>, <b>Power Query</b> et <b>Power Automate</b> pour réduire les délais de reporting.</li>
-          </ul>
+          <p class="eyebrow" data-reveal data-i18n="parcours.eyebrow">Parcours</p>
+          <h2 class="display h2" data-reveal style="--d:80" data-i18n="parcours.title">Neuf ans à faire parler les données</h2>
         </div>
+        <p class="muted" data-reveal style="--d:160" data-i18n="parcours.lead">De Bangkok à Lille : du rapport opérationnel au pilotage de direction, toujours la même question — qui s'en sert, et pour décider quoi ?</p>
       </div>
-      <div class="job">
-        <div class="when" data-fr="déc. 2023–août 2025, Loos" data-en="Dec 2023–Aug 2025, Loos">déc. 2023–août 2025, Loos</div>
+
+      <div class="timeline">
+        <div class="timeline__rail" aria-hidden="true"></div>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b data-i18n="job1.when">févr.–juil. 2026</b><span data-i18n="job1.place">à distance</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job1.title">Consultant BI, mission freelance</h3>
+            <p class="job__org"><span>TGH Group</span> · <span data-i18n="job1.org">secteur assurance, Lille</span></p>
+            <ul>
+              <li data-i18n="job1.b1">Analyse des besoins Finance et Contrôle de gestion et définition des <mark>KPI</mark> associés.</li>
+              <li data-i18n="job1.b2">Tableau de bord <mark>Power BI</mark> de suivi <mark>CAPEX/OPEX</mark> multi-entités avec <mark>consolidation multi-devises</mark>.</li>
+              <li data-i18n="job1.b3">Fiabilisation et vérification des données remontées par les filiales.</li>
+              <li data-i18n="job1.b4">Automatisation des traitements via <mark>SQL</mark>, <mark>Power Query</mark> et <mark>Power Automate</mark> pour réduire les délais de reporting.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b data-i18n="job2.when">déc. 2023–août 2025</b><span data-i18n="job2.place">Loos</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job2.title">Data engineer</h3>
+            <p class="job__org"><span>oXya</span> · <span data-i18n="job2.org">groupe Hitachi</span></p>
+            <ul>
+              <li data-i18n="job2.b1">Architecture et déploiement d'un <mark>Data Warehouse</mark> couvrant <mark>12 domaines métiers</mark> en environnement <mark>SAP ERP</mark>, en coordination avec les équipes locales.</li>
+              <li data-i18n="job2.b2">Mise en œuvre des standards de <mark>Data Quality</mark>, de la documentation et de la <mark>gouvernance BI</mark>.</li>
+              <li data-i18n="job2.b3">Conception de <mark>plus de 30 tableaux de bord Power BI</mark> (modèles en étoile, DAX avancé, sécurité RLS) pour <mark>plus de 200 utilisateurs</mark>.</li>
+              <li data-i18n="job2.b4">Optimisation des flux ETL et <mark>réduction de 40 %</mark> des délais de production des reportings.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b>2022</b><span data-i18n="job3.place">Marcq-en-Barœul</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job3.title">Data analyst</h3>
+            <p class="job__org"><span>Ramsay Santé</span></p>
+            <ul>
+              <li data-i18n="job3.b1">Tableaux de bord <mark>Power BI</mark> pour le suivi de la performance hospitalière (PMSI, admissions, DMS).</li>
+              <li data-i18n="job3.b2">Optimisation de modèles <mark>DAX</mark> sur plus de 5 millions de lignes : <mark>calculs 60 % plus rapides</mark>.</li>
+              <li data-i18n="job3.b3">Intégration de flux ETL <mark>Talend</mark> vers le Data Mart analytique ; formation des utilisateurs au Self-Service BI.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b>2021–2022</b><span data-i18n="job4.place">à distance depuis Lille</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job4.title">Consultant BI, mission freelance</h3>
+            <p class="job__org"><span>Avalant Global</span> · <span data-i18n="job4.org">Bangkok</span></p>
+            <ul>
+              <li data-i18n="job4.b1">Pipelines ETL <mark>Oracle ODI</mark> et construction de <mark>Data Marts</mark> pour le reporting Retail.</li>
+              <li data-i18n="job4.b2">Rapports <mark>Power BI</mark> et <mark>SSRS</mark> ; amélioration de la qualité et de la fiabilité des données.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b>2016–2020</b><span data-i18n="job5.place">Bangkok</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job5.title">Développeur BI / SAP BusinessObjects</h3>
+            <p class="job__org"><span>4Plus Consulting</span></p>
+            <ul>
+              <li data-i18n="job5.b1">Pilotage supply chain d'un industriel agroalimentaire : tableaux de bord achats, stocks, production et qualité (<mark>SAP BusinessObjects</mark>, Web Intelligence, SAP ERP).</li>
+              <li data-i18n="job5.b2">Projets BI pour la banque, l'immobilier, l'agroalimentaire et le secteur public (Government Housing Bank, Taokaenoi, Singha Estate, Pruksa Real Estate).</li>
+              <li data-i18n="job5.b3">Data Warehouses (<mark>SAP Data Services</mark>) et modélisation <mark>SAP BW</mark>.</li>
+              <li data-i18n="job5.b4">Animation d'ateliers métier et accompagnement des phases UAT/SIT.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job" data-reveal>
+          <span class="job__dot" aria-hidden="true"></span>
+          <p class="job__when"><b>2016–2018</b><span data-i18n="job6.place">Bangkok</span></p>
+          <div class="job__body">
+            <h3 data-i18n="job6.title">Formateur BI et technique</h3>
+            <p class="job__org"><span>Siam Piwat Retail</span></p>
+            <ul>
+              <li data-i18n="job6.b1">Formation des équipes métier à <mark>Tableau</mark> et <mark>SAP Data Services</mark> en contexte multi-sites / multi-filiales.</li>
+              <li data-i18n="job6.b2">Administration et maintenance de l'Enterprise Data Warehouse (EDW), environnements dev et production.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPÉTENCES ================= -->
+  <section class="section" id="competences">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <div class="what">Data engineer</div>
-          <div class="where" data-fr="oXya, groupe Hitachi" data-en="oXya, Hitachi group">oXya, groupe Hitachi</div>
-          <ul>
-            <li data-fr="Architecture et déploiement d'un <b>Data Warehouse</b> couvrant <b>12 domaines métiers</b> en environnement <b>SAP ERP</b>, en coordination avec les équipes locales."
-                data-en="Designing and deploying a <b>data warehouse</b> covering <b>12 business domains</b> on <b>SAP ERP</b>, working with the local teams.">Architecture et déploiement d'un <b>Data Warehouse</b> couvrant <b>12 domaines métiers</b> en environnement <b>SAP ERP</b>, en coordination avec les équipes locales.</li>
-            <li data-fr="Mise en œuvre des standards de <b>Data Quality</b>, de la documentation et de la <b>gouvernance BI</b>."
-                data-en="Putting <b>data quality</b> standards, documentation and <b>BI governance</b> in place.">Mise en œuvre des standards de <b>Data Quality</b>, de la documentation et de la <b>gouvernance BI</b>.</li>
-            <li data-fr="Conception de <b>plus de 30 tableaux de bord Power BI</b> (modèles en étoile, DAX avancé, sécurité RLS) pour <b>plus de 200 utilisateurs</b>."
-                data-en="Built <b>30+ Power BI dashboards</b> (star schemas, advanced DAX, row-level security) for <b>200+ users</b>.">Conception de <b>plus de 30 tableaux de bord Power BI</b> (modèles en étoile, DAX avancé, sécurité RLS) pour <b>plus de 200 utilisateurs</b>.</li>
-            <li data-fr="Optimisation des flux ETL et <b>réduction de 40 %</b> des délais de production des reportings."
-                data-en="Optimised the ETL flows and <b>cut reporting production time by 40%</b>.">Optimisation des flux ETL et <b>réduction de 40 %</b> des délais de production des reportings.</li>
-          </ul>
+          <p class="eyebrow" data-reveal data-i18n="skills.eyebrow">Compétences</p>
+          <h2 class="display h2" data-reveal style="--d:80" data-i18n="skills.title">La chaîne complète, de la source au décideur</h2>
         </div>
+        <p class="muted" data-reveal style="--d:160" data-i18n="skills.lead">Un rapport n'est utile que si quelqu'un s'en sert. D'où l'habitude de partir du besoin, pas de l'outil.</p>
       </div>
-      <div class="job">
-        <div class="when" data-fr="2022, Marcq-en-Barœul" data-en="2022, Marcq-en-Barœul">2022, Marcq-en-Barœul</div>
-        <div>
-          <div class="what">Data analyst</div>
-          <div class="where">Ramsay Santé</div>
-          <ul>
-            <li data-fr="Tableaux de bord <b>Power BI</b> pour le suivi de la performance hospitalière (PMSI, admissions, DMS)."
-                data-en="<b>Power BI</b> dashboards tracking hospital performance (PMSI, admissions, length of stay).">Tableaux de bord <b>Power BI</b> pour le suivi de la performance hospitalière (PMSI, admissions, DMS).</li>
-            <li data-fr="Optimisation de modèles <b>DAX</b> sur plus de 5 millions de lignes : <b>calculs 60 % plus rapides</b>."
-                data-en="Optimised <b>DAX</b> models on 5M+ rows: <b>60% faster calculations</b>.">Optimisation de modèles <b>DAX</b> sur plus de 5 millions de lignes : <b>calculs 60 % plus rapides</b>.</li>
-            <li data-fr="Intégration de flux ETL <b>Talend</b> vers le Data Mart analytique ; formation des utilisateurs au Self-Service BI."
-                data-en="Integrated <b>Talend</b> ETL flows into the analytical data mart; trained users on self-service BI.">Intégration de flux ETL <b>Talend</b> vers le Data Mart analytique ; formation des utilisateurs au Self-Service BI.</li>
-          </ul>
+
+      <div class="skills">
+        <div class="skill" data-reveal>
+          <span class="skill__n" aria-hidden="true">01</span>
+          <h3 data-i18n="skills.1.k">Restitution</h3>
+          <p data-i18n="skills.1.v">Power BI (DAX, Power Query, modèle en étoile, RLS), Tableau, Excel avancé, conception d'indicateurs</p>
         </div>
-      </div>
-      <div class="job">
-        <div class="when" data-fr="2021–2022, à distance depuis Lille" data-en="2021–2022, remote from Lille">2021–2022, à distance depuis Lille</div>
-        <div>
-          <div class="what" data-fr="Consultant BI, mission freelance" data-en="BI consultant, freelance assignment">Consultant BI, mission freelance</div>
-          <div class="where" data-fr="Avalant Global, Bangkok" data-en="Avalant Global, Bangkok">Avalant Global, Bangkok</div>
-          <ul>
-            <li data-fr="Pipelines ETL <b>Oracle ODI</b> et construction de <b>Data Marts</b> pour le reporting Retail."
-                data-en="<b>Oracle ODI</b> ETL pipelines and <b>data marts</b> for retail reporting.">Pipelines ETL <b>Oracle ODI</b> et construction de <b>Data Marts</b> pour le reporting Retail.</li>
-            <li data-fr="Rapports <b>Power BI</b> et <b>SSRS</b> ; amélioration de la qualité et de la fiabilité des données."
-                data-en="<b>Power BI</b> and <b>SSRS</b> reports; improved data quality and reliability.">Rapports <b>Power BI</b> et <b>SSRS</b> ; amélioration de la qualité et de la fiabilité des données.</li>
-          </ul>
+        <div class="skill" data-reveal style="--d:60">
+          <span class="skill__n" aria-hidden="true">02</span>
+          <h3 data-i18n="skills.2.k">Python et data science</h3>
+          <p data-i18n="skills.2.v">pandas, NumPy, PySpark, scikit-learn</p>
         </div>
-      </div>
-      <div class="job">
-        <div class="when" data-fr="2016–2020, Bangkok" data-en="2016–2020, Bangkok">2016–2020, Bangkok</div>
-        <div>
-          <div class="what" data-fr="Développeur BI / SAP BusinessObjects" data-en="BI developer / SAP BusinessObjects">Développeur BI / SAP BusinessObjects</div>
-          <div class="where">4Plus Consulting</div>
-          <ul>
-            <li data-fr="Pilotage supply chain d'un industriel agroalimentaire : tableaux de bord achats, stocks, production et qualité (<b>SAP BusinessObjects</b>, Web Intelligence, SAP ERP)."
-                data-en="Supply-chain reporting for a food manufacturer: purchasing, stock, production and quality dashboards (<b>SAP BusinessObjects</b>, Web Intelligence, SAP ERP).">Pilotage supply chain d'un industriel agroalimentaire : tableaux de bord achats, stocks, production et qualité (<b>SAP BusinessObjects</b>, Web Intelligence, SAP ERP).</li>
-            <li data-fr="Projets BI pour la banque, l'immobilier, l'agroalimentaire et le secteur public (Government Housing Bank, Taokaenoi, Singha Estate, Pruksa Real Estate)."
-                data-en="BI projects in banking, real estate, food and the public sector (Government Housing Bank, Taokaenoi, Singha Estate, Pruksa Real Estate).">Projets BI pour la banque, l'immobilier, l'agroalimentaire et le secteur public (Government Housing Bank, Taokaenoi, Singha Estate, Pruksa Real Estate).</li>
-            <li data-fr="Data Warehouses (<b>SAP Data Services</b>) et modélisation <b>SAP BW</b>."
-                data-en="Data warehouses (<b>SAP Data Services</b>) and <b>SAP BW</b> modelling.">Data Warehouses (<b>SAP Data Services</b>) et modélisation <b>SAP BW</b>.</li>
-            <li data-fr="Animation d'ateliers métier et accompagnement des phases UAT/SIT."
-                data-en="Ran business workshops and supported UAT/SIT phases.">Animation d'ateliers métier et accompagnement des phases UAT/SIT.</li>
-          </ul>
+        <div class="skill" data-reveal style="--d:120">
+          <span class="skill__n" aria-hidden="true">03</span>
+          <h3 data-i18n="skills.3.k">SQL et modélisation</h3>
+          <p data-i18n="skills.3.v">SQL Server, BigQuery, schéma en étoile, qualité de données</p>
         </div>
-      </div>
-      <div class="job">
-        <div class="when" data-fr="2016–2018, Bangkok" data-en="2016–2018, Bangkok">2016–2018, Bangkok</div>
-        <div>
-          <div class="what" data-fr="Formateur BI et technique" data-en="BI and technical trainer">Formateur BI et technique</div>
-          <div class="where">Siam Piwat Retail</div>
-          <ul>
-            <li data-fr="Formation des équipes métier à <b>Tableau</b> et <b>SAP Data Services</b> en contexte multi-sites / multi-filiales."
-                data-en="Trained business teams on <b>Tableau</b> and <b>SAP Data Services</b> across sites and subsidiaries.">Formation des équipes métier à <b>Tableau</b> et <b>SAP Data Services</b> en contexte multi-sites / multi-filiales.</li>
-            <li data-fr="Administration et maintenance de l'Enterprise Data Warehouse (EDW), environnements dev et production."
-                data-en="Administered and maintained the enterprise data warehouse (EDW), dev and production environments.">Administration et maintenance de l'Enterprise Data Warehouse (EDW), environnements dev et production.</li>
-          </ul>
+        <div class="skill" data-reveal style="--d:180">
+          <span class="skill__n" aria-hidden="true">04</span>
+          <h3 data-i18n="skills.4.k">Data engineering</h3>
+          <p data-i18n="skills.4.v">Databricks, Azure Data Factory, Talend, SSIS, Git</p>
+        </div>
+        <div class="skill skill--wide" data-reveal>
+          <span class="skill__n" aria-hidden="true">05</span>
+          <h3 data-i18n="skills.5.k">Façon de travailler</h3>
+          <p data-i18n="skills.5.v">Comprendre le besoin avant d'ouvrir l'outil, écrire ce qui est attendu, livrer par petits morceaux qu'on peut corriger</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="competences">
-    <div class="s-name" data-fr="Compétences" data-en="Skills">Compétences</div>
-    <div class="s-body">
-      <div class="pairs">
-        <div class="pair"><b data-fr="Restitution" data-en="Reporting">Restitution</b>
-          <span data-fr="Power BI (DAX, Power Query, modèle en étoile, RLS), Tableau, Excel avancé, conception d'indicateurs"
-                data-en="Power BI (DAX, Power Query, star schema, row-level security), Tableau, advanced Excel, indicator design">Power BI (DAX, Power Query, modèle en étoile, RLS), Tableau, Excel avancé, conception d'indicateurs</span></div>
-        <div class="pair"><b data-fr="Python et data science" data-en="Python and data science">Python et data science</b>
-          <span>pandas, NumPy, PySpark, scikit-learn</span></div>
-        <div class="pair"><b data-fr="SQL et modélisation" data-en="SQL and modelling">SQL et modélisation</b>
-          <span data-fr="SQL Server, BigQuery, schéma en étoile, qualité de données"
-                data-en="SQL Server, BigQuery, star schema, data quality">SQL Server, BigQuery, schéma en étoile, qualité de données</span></div>
-        <div class="pair"><b data-fr="Data engineering" data-en="Data engineering">Data engineering</b>
-          <span>Databricks, Azure Data Factory, Talend, SSIS, Git</span></div>
-        <div class="pair"><b data-fr="Façon de travailler" data-en="How I work">Façon de travailler</b>
-          <span data-fr="Comprendre le besoin avant d'ouvrir l'outil, écrire ce qui est attendu, livrer par petits morceaux qu'on peut corriger"
-                data-en="Understand the need before opening the tool, write down what is expected, deliver in small pieces that can be corrected">Comprendre le besoin avant d'ouvrir l'outil, écrire ce qui est attendu, livrer par petits morceaux qu'on peut corriger</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projets">
-    <div class="s-name" data-fr="Projets" data-en="Projects">Projets</div>
-    <div class="s-body">
-
-
-      <a class="psum" href="projet-nuage-retail.html">
-        <div class="thumb"><img src="nuage-synthese.jpg" alt="Rapport Power BI Nuage Retail, page Synthèse" loading="lazy" width="1400" height="810"></div>
-        <h3 data-fr="Performance d'un réseau retail (Power BI)" data-en="Retail network performance (Power BI)">Performance d'un réseau retail (Power BI)</h3>
-        <p class="q" data-fr="Quels magasins tirent le réseau, et les promotions sont-elles rentables ?"
-           data-en="Which stores drive the network, and do promotions pay off?">Quels magasins tirent le réseau, et les promotions sont-elles rentables ?</p>
-        <p class="sub" data-fr="Rapport de 4 pages pour une enseigne de 40 magasins. Conclusion : la promo achète du volume, pas de la valeur (+27 % d'unités, mais −4,7 % de marge par jour de promo)."
-           data-en="A 4-page report for a 40-store chain. Finding: promotions buy volume, not value (+27% units, but −4.7% margin per promo day).">Rapport de 4 pages pour une enseigne de 40 magasins. Conclusion : la promo achète du volume, pas de la valeur (+27 % d'unités, mais −4,7 % de marge par jour de promo).</p>
-        <div class="tags">
-          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
-          <span class="tag" data-fr="Modèle en constellation" data-en="Fact constellation">Modèle en constellation</span><span class="tag">PBIP</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="40">40</div>
-            <div class="c" data-fr="magasins suivis" data-en="stores tracked">magasins suivis</div></div>
-          <div class="num"><div class="n" data-count="117000">117 000</div>
-            <div class="c" data-fr="lignes remodelées" data-en="rows remodelled">lignes remodelées</div></div>
-          <div class="num"><div class="n" data-count="4.7" data-dec="1" data-prefix="−" data-suffix=" %">−4,7 %</div>
-            <div class="c" data-fr="de marge par jour de promo" data-en="margin per promo day">de marge par jour de promo</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-      <a class="psum" href="projet-bi-supply-chain.html">
-        <div class="thumb"><img src="scm-oee.jpg" alt="Tableau de bord OEE" loading="lazy" width="889" height="666"></div>
-        <h3 data-fr="BI supply chain pour un industriel" data-en="Supply-chain BI for a manufacturer">BI supply chain pour un industriel</h3>
-        <p class="q" data-fr="Comment donner à la direction et aux équipes de deux usines une vue fiable des achats, des stocks, de la production et de la qualité ?"
-           data-en="How do you give management and the teams of two plants one reliable view of purchasing, stock, production and quality?">Comment donner à la direction et aux équipes de deux usines une vue fiable des achats, des stocks, de la production et de la qualité ?</p>
-        <p class="sub" data-fr="34 rapports (11 tableaux de bord de direction, 23 rapports d'équipe) construits depuis SAP, Excel et TM1, chacun validé sur maquette avec son utilisateur."
-           data-en="34 reports (11 management dashboards, 23 team reports) built from SAP, Excel and TM1, each one validated on a mock-up with its user.">34 rapports (11 tableaux de bord de direction, 23 rapports d'équipe) construits depuis SAP, Excel et TM1, chacun validé sur maquette avec son utilisateur.</p>
-        <div class="tags">
-          <span class="tag">SAP BusinessObjects</span><span class="tag">Web Intelligence</span><span class="tag">SAP ERP</span>
-          <span class="tag">IBM TM1</span><span class="tag">Supply chain</span><span class="tag">OEE</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="34">34</div>
-            <div class="c" data-fr="tableaux de bord et rapports" data-en="dashboards and reports">tableaux de bord et rapports</div></div>
-          <div class="num"><div class="n" data-count="8">8</div>
-            <div class="c" data-fr="domaines de la supply chain" data-en="supply-chain areas">domaines de la supply chain</div></div>
-          <div class="num"><div class="n" data-count="2">2</div>
-            <div class="c" data-fr="usines pilotées" data-en="plants covered">usines pilotées</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-      <a class="psum" href="projet-scoring-pd.html">
-        <div class="thumb"><img src="pd-pipeline.svg" alt="Pipeline Bronze, Silver, Gold" loading="lazy" width="1400" height="788"></div>
-        <h3 data-fr="Scoring de probabilité de défaut" data-en="Probability-of-default scoring">Scoring de probabilité de défaut</h3>
-        <p class="q" data-fr="Peut-on estimer le risque de défaut d'entreprises du Nord à partir de leurs seules données publiques ?"
-           data-en="Can you estimate the default risk of companies in the Nord region from public data alone?">Peut-on estimer le risque de défaut d'entreprises du Nord à partir de leurs seules données publiques ?</p>
-        <p class="sub" data-fr="Pipeline Databricks automatisé, de l'API INPI jusqu'au score par entreprise, avec un modèle à part pour les assureurs, dont les comptes ne suivent pas le PCG."
-           data-en="An automated Databricks pipeline from the INPI API to a score per company, with a separate model for insurers, whose accounts don't follow the French chart of accounts.">Pipeline Databricks automatisé, de l'API INPI jusqu'au score par entreprise, avec un modèle à part pour les assureurs, dont les comptes ne suivent pas le PCG.</p>
-        <div class="tags">
-          <span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Python</span>
-          <span class="tag">SQL</span><span class="tag">Unity Catalog</span><span class="tag">API INPI RNE</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="16">16</div>
-            <div class="c" data-fr="entreprises analysées" data-en="companies analysed">entreprises analysées</div></div>
-          <div class="num"><div class="n" data-count="5">5</div>
-            <div class="c" data-fr="secteurs couverts" data-en="sectors covered">secteurs couverts</div></div>
-          <div class="num"><div class="n" data-count="3">3</div>
-            <div class="c" data-fr="couches Bronze, Silver, Gold" data-en="layers: Bronze, Silver, Gold">couches Bronze, Silver, Gold</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-      <a class="psum" href="projet-rfm.html">
-        <div class="thumb"><img src="shiny-kpis.png" alt="Application Shiny : indicateurs clés" loading="lazy" width="1200" height="632"></div>
-        <h3 data-fr="Segmentation client RFM" data-en="RFM customer segmentation">Segmentation client RFM</h3>
-        <p class="q" data-fr="Quels clients fidéliser en priorité, et à quel moment leur parler ?"
-           data-en="Which customers should you retain first, and when should you reach them?">Quels clients fidéliser en priorité, et à quel moment leur parler ?</p>
-        <p class="sub" data-fr="Les 502 « Champions » dépensent près de 5 fois plus que le segment « Autres », et 70 % de l'activité a lieu le matin et l'après-midi : la cible et la fenêtre des campagnes."
-           data-en="The 502 “Champions” spend almost 5 times more than the “Other” segment, and 70% of activity happens in the morning and afternoon: the target and the window for campaigns.">Les 502 « Champions » dépensent près de 5 fois plus que le segment « Autres », et 70 % de l'activité a lieu le matin et l'après-midi : la cible et la fenêtre des campagnes.</p>
-        <div class="tags">
-          <span class="tag">R</span><span class="tag">Shiny</span><span class="tag">dplyr</span>
-          <span class="tag">ggplot2</span><span class="tag">randomForest</span><span class="tag">Power BI</span>
-        </div>
-        <div class="nums countup">
-          <div class="num"><div class="n" data-count="24399">24 399</div>
-            <div class="c" data-fr="clients segmentés" data-en="customers segmented">clients segmentés</div></div>
-          <div class="num"><div class="n" data-count="6">6</div>
-            <div class="c" data-fr="segments RFM" data-en="RFM segments">segments RFM</div></div>
-          <div class="num"><div class="n" data-count="5" data-suffix="×">5×</div>
-            <div class="c" data-fr="panier des Champions vs « Autres »" data-en="Champions basket vs “Other”">panier des Champions vs « Autres »</div></div>
-        </div>
-        <p class="more" data-fr="Voir le projet" data-en="See the project">Voir le projet</p>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="formation">
-    <div class="s-name" data-fr="Formation" data-en="Education">Formation</div>
-    <div class="s-body">
-      <div class="job">
-        <div class="when">2026–2028</div>
+  <!-- ================= PROJETS ================= -->
+  <section class="section" id="projets">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <div class="what" data-fr="M1 MIADS, marketing, intelligence artificielle et data science"
-               data-en="M1 MIADS, marketing, artificial intelligence and data science">M1 MIADS, marketing, intelligence artificielle et data science</div>
-          <div class="where" data-fr="IAE Lille, Université de Lille" data-en="IAE Lille, University of Lille">IAE Lille, Université de Lille</div>
+          <p class="eyebrow" data-reveal data-i18n="projects.eyebrow">Projets</p>
+          <h2 class="display h2" data-reveal style="--d:80" data-i18n="projects.title">Quatre questions, quatre réponses chiffrées</h2>
         </div>
+        <p class="muted" data-reveal style="--d:160" data-i18n="projects.lead">Chaque projet part d'une question de métier, pas d'un outil. Ce qui suit est ce que les données ont répondu.</p>
       </div>
-      <div class="job">
-        <div class="when">2023–2025</div>
+
+      <div class="projects">
+
+        <article class="card" data-reveal>
+          <a class="card__link" href="projet-nuage-retail.html" aria-label="Performance d'un réseau retail"></a>
+          <div class="card__media" data-clip>
+            <span class="card__index">01</span>
+            <img src="nuage-synthese.jpg" alt="Rapport Power BI Nuage Retail, page Synthèse" loading="lazy" width="1200" height="750">
+          </div>
+          <div class="card__body">
+            <h3 data-i18n="card1.title">Performance d'un réseau retail</h3>
+            <p class="card__q" data-i18n="card1.q">Quels magasins tirent le réseau, et les promotions sont-elles rentables ?</p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">PBIP</span></div>
+            <div class="card__stats">
+              <div class="card__stat"><b class="num" data-count="40">40</b><span data-i18n="card1.s1">magasins suivis</span></div>
+              <div class="card__stat"><b class="num" data-count="117000" data-group="1">117 000</b><span data-i18n="card1.s2">lignes remodelées</span></div>
+              <div class="card__stat"><b class="num">−4,7 %</b><span data-i18n="card1.s3">de marge par jour de promo</span></div>
+            </div>
+            <p class="card__go"><span class="rule" aria-hidden="true"></span><span data-i18n="card1.go">Voir le projet</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__link" href="projet-bi-supply-chain.html" aria-label="BI supply chain pour un industriel"></a>
+          <div class="card__media" data-clip>
+            <span class="card__index">02</span>
+            <img src="scm-oee.jpg" alt="Tableau de bord OEE d'un industriel agroalimentaire" loading="lazy" width="1200" height="750">
+          </div>
+          <div class="card__body">
+            <h3 data-i18n="card2.title">BI supply chain pour un industriel</h3>
+            <p class="card__q" data-i18n="card2.q">Comment donner à la direction et aux équipes de deux usines une vue fiable des achats, des stocks, de la production et de la qualité ?</p>
+            <div class="tags"><span class="tag">SAP BO</span><span class="tag">Web Intelligence</span><span class="tag">SAP ERP</span><span class="tag">IBM TM1</span><span class="tag">OEE</span></div>
+            <div class="card__stats">
+              <div class="card__stat"><b class="num" data-count="34">34</b><span data-i18n="card2.s1">tableaux de bord et rapports</span></div>
+              <div class="card__stat"><b class="num" data-count="8">8</b><span data-i18n="card2.s2">domaines de la supply chain</span></div>
+              <div class="card__stat"><b class="num" data-count="2">2</b><span data-i18n="card2.s3">usines pilotées</span></div>
+            </div>
+            <p class="card__go"><span class="rule" aria-hidden="true"></span><span data-i18n="card2.go">Voir le projet</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__link" href="projet-scoring-pd.html" aria-label="Scoring de probabilité de défaut"></a>
+          <div class="card__media" data-clip>
+            <span class="card__index">03</span>
+            <img src="pd-pipeline.svg" alt="Pipeline Bronze, Silver, Gold sur Databricks" loading="lazy" width="1200" height="750">
+          </div>
+          <div class="card__body">
+            <h3 data-i18n="card3.title">Scoring de probabilité de défaut</h3>
+            <p class="card__q" data-i18n="card3.q">Peut-on estimer le risque de défaut d'entreprises du Nord à partir de leurs seules données publiques ?</p>
+            <div class="tags"><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Python SQL</span><span class="tag">Unity Catalog</span><span class="tag">API INPI</span></div>
+            <div class="card__stats">
+              <div class="card__stat"><b class="num" data-count="16">16</b><span data-i18n="card3.s1">entreprises analysées</span></div>
+              <div class="card__stat"><b class="num" data-count="5">5</b><span data-i18n="card3.s2">secteurs couverts</span></div>
+              <div class="card__stat"><b class="num" data-count="3">3</b><span data-i18n="card3.s3">couches Bronze, Silver, Gold</span></div>
+            </div>
+            <p class="card__go"><span class="rule" aria-hidden="true"></span><span data-i18n="card3.go">Voir le projet</span></p>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__link" href="projet-rfm.html" aria-label="Segmentation client RFM"></a>
+          <div class="card__media" data-clip>
+            <span class="card__index">04</span>
+            <img src="shiny-kpis.png" alt="Application Shiny, indicateurs clés" loading="lazy" width="1200" height="750">
+          </div>
+          <div class="card__body">
+            <h3 data-i18n="card4.title">Segmentation client RFM</h3>
+            <p class="card__q" data-i18n="card4.q">Quels clients fidéliser en priorité, et à quel moment leur parler ?</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">dplyr</span><span class="tag">ggplot2</span><span class="tag">randomForest</span><span class="tag">Power BI</span></div>
+            <div class="card__stats">
+              <div class="card__stat"><b class="num" data-count="24399" data-group="1">24 399</b><span data-i18n="card4.s1">clients segmentés</span></div>
+              <div class="card__stat"><b class="num" data-count="6">6</b><span data-i18n="card4.s2">segments RFM</span></div>
+              <div class="card__stat"><b class="num">5×</b><span data-i18n="card4.s3">panier des Champions vs « Autres »</span></div>
+            </div>
+            <p class="card__go"><span class="rule" aria-hidden="true"></span><span data-i18n="card4.go">Voir le projet</span></p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORMATION ================= -->
+  <section class="section" id="formation">
+    <div class="wrap">
+      <div class="split">
         <div>
-          <div class="what" data-fr="Chef de projet en intelligence artificielle, titre RNCP niveau 7"
-               data-en="AI project manager, RNCP level 7 title (master's level)">Chef de projet en intelligence artificielle, titre RNCP niveau 7</div>
-          <div class="where">Junia XP Lille, Ascencia Business School, Collège de Paris</div>
+          <p class="eyebrow" data-reveal data-i18n="edu.eyebrow">Formation</p>
+          <h2 class="display h2" data-reveal style="--d:60;margin-bottom:28px" data-i18n="edu.title">Apprendre en continu</h2>
+          <div class="edu">
+            <div class="edu__item" data-reveal>
+              <p class="edu__year">2026–2028</p>
+              <div>
+                <h4 data-i18n="edu.1.t">M1 MIADS, marketing, intelligence artificielle et data science</h4>
+                <p data-i18n="edu.1.s">IAE Lille, Université de Lille</p>
+              </div>
+            </div>
+            <div class="edu__item" data-reveal>
+              <p class="edu__year">2023–2025</p>
+              <div>
+                <h4 data-i18n="edu.2.t">Chef de projet en intelligence artificielle, titre RNCP niveau 7</h4>
+                <p data-i18n="edu.2.s">Junia XP Lille, Ascencia Business School, Collège de Paris</p>
+              </div>
+            </div>
+            <div class="edu__item" data-reveal>
+              <p class="edu__year">2016</p>
+              <div>
+                <h4 data-i18n="edu.3.t">MSc Information Technology Management</h4>
+                <p data-i18n="edu.3.s">NIDA, Bangkok. Attestation ENIC-NARIC : comparable au niveau master (niveau 7).</p>
+              </div>
+            </div>
+            <div class="edu__item" data-reveal>
+              <p class="edu__year">2007</p>
+              <div>
+                <h4 data-i18n="edu.4.t">BSc Computer Science</h4>
+                <p data-i18n="edu.4.s">North Bangkok College, Thaïlande</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="job">
-        <div class="when">2016</div>
+
         <div>
-          <div class="what">MSc Information Technology Management</div>
-          <div class="where" data-fr="NIDA, Bangkok. Attestation ENIC-NARIC : comparable au niveau master (niveau 7)."
-               data-en="NIDA, Bangkok. ENIC-NARIC statement: comparable to a French master's degree (level 7).">NIDA, Bangkok. Attestation ENIC-NARIC : comparable au niveau master (niveau 7).</div>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">2007</div>
-        <div>
-          <div class="what">BSc Computer Science</div>
-          <div class="where" data-fr="North Bangkok College, Thaïlande" data-en="North Bangkok College, Thailand">North Bangkok College, Thaïlande</div>
+          <p class="eyebrow" data-reveal data-i18n="langs.eyebrow">Langues</p>
+          <h2 class="display h2" data-reveal style="--d:60;margin-bottom:28px" data-i18n="langs.title">Quatre langues</h2>
+          <div class="langs">
+            <div class="lang-row" data-reveal>
+              <b data-i18n="langs.1.k">Thaï</b><span data-i18n="langs.1.v">Langue maternelle</span>
+              <div class="bar" aria-hidden="true"><i style="--v:1"></i></div>
+            </div>
+            <div class="lang-row" data-reveal>
+              <b data-i18n="langs.2.k">Anglais</b><span data-i18n="langs.2.v">C1</span>
+              <div class="bar" aria-hidden="true"><i style="--v:.86"></i></div>
+            </div>
+            <div class="lang-row" data-reveal>
+              <b data-i18n="langs.3.k">Français</b><span data-i18n="langs.3.v">B2, en cours</span>
+              <div class="bar" aria-hidden="true"><i style="--v:.7"></i></div>
+            </div>
+            <div class="lang-row" data-reveal>
+              <b data-i18n="langs.4.k">Chinois</b><span data-i18n="langs.4.v">Débutant (A1)</span>
+              <div class="bar" aria-hidden="true"><i style="--v:.15"></i></div>
+            </div>
+          </div>
+          <p class="muted" data-reveal style="--d:120;margin-top:22px;font-size:14px" data-i18n="langs.note">Le thaï pour les marchés d'Asie du Sud-Est, l'anglais pour les équipes internationales, le français pour le terrain lillois, et le chinois en cours d'apprentissage.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- LANGUAGES -->
-  <section id="langues">
-    <div class="s-name" data-fr="Langues" data-en="Languages">Langues</div>
-    <div class="s-body">
-      <div class="pairs">
-        <div class="pair"><b data-fr="Thaï" data-en="Thai">Thaï</b>
-          <span data-fr="langue maternelle" data-en="native">langue maternelle</span></div>
-        <div class="pair"><b data-fr="Anglais" data-en="English">Anglais</b><span>C1</span></div>
-        <div class="pair"><b data-fr="Français" data-en="French">Français</b><span data-fr="B2 (en cours)" data-en="B2 (in progress)">B2 (en cours)</span></div>
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal data-i18n="contact.eyebrow">Contact</p>
+      <h2 class="display contact__title" data-reveal style="--d:60" data-i18n="contact.title">Des données qui dorment <em>quelque part</em> ?</h2>
+
+      <div class="contact__grid">
+        <div>
+          <p class="lead" style="color:rgba(244,242,235,.72)" data-reveal data-i18n="contact.lead">Disponible pour un stage de 4 à 6 mois ou une alternance, 3 jours par semaine ou à temps plein, à Lille, Paris ou Lyon.</p>
+          <div style="margin-top:28px" data-reveal>
+            <a class="btn" href="mailto:phichet.phuangkaeo@outlook.com"><span data-i18n="contact.cta">Écrire un message</span></a>
+          </div>
+        </div>
+
+        <div class="contact__list" data-reveal style="--d:80">
+          <a class="contact__row" href="mailto:phichet.phuangkaeo@outlook.com">
+            <small>Email</small><span>phichet.phuangkaeo@outlook.com</span>
+          </a>
+          <a class="contact__row" href="tel:+33766089558">
+            <small>Tél.</small><span>+33 7 66 08 95 58</span>
+          </a>
+          <a class="contact__row" href="https://www.linkedin.com/in/phichet-p" target="_blank" rel="noopener">
+            <small>LinkedIn</small><span>in/phichet-p</span>
+          </a>
+          <a class="contact__row" href="cv-phichet-phuangkaeo.pdf" target="_blank" rel="noopener">
+            <small>CV</small><span data-i18n="contact.cv">PDF, deux pages</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="s-name" data-fr="Contact" data-en="Contact">Contact</div>
-    <div class="s-body">
-      <p class="call" data-fr="Des données qui dorment quelque part ?"
-         data-en="Data sitting somewhere unused?">Des données qui dorment quelque part ?</p>
-      <p class="sub" data-fr="Disponible pour un stage de 4 à 6 mois ou une alternance, 3 jours par semaine ou à temps plein, à Lille, Paris ou Lyon."
-         data-en="Available for a 4 to 6 month internship or work-study, 3 days a week or full-time, in Lille, Paris or Lyon.">Disponible pour un stage de 4 à 6 mois ou une alternance, 3 jours par semaine ou à temps plein, à Lille, Paris ou Lyon.</p>
-      <a class="mail" href="mailto:phichet.phuangkaeo@outlook.com">phichet.phuangkaeo@outlook.com</a>
-      <p class="reach">
-        <a href="tel:+33766089558">+33 7 66 08 95 58</a>,
-        <a href="https://www.linkedin.com/in/phichet-p" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
-    </div>
-  </section>
-
-  <footer>Phichet Phuangkaeo, Lille, 2026</footer>
-  <div class="mbar" id="mbar" aria-label="Actions rapides">
-    <a class="btn btn-main" href="cv-phichet-phuangkaeo.pdf" download data-fr="Télécharger le CV" data-en="Download the CV">Télécharger le CV</a>
-    <a class="btn btn-plain" href="mailto:phichet.phuangkaeo@outlook.com" data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
-  </div>
 </main>
-</div>
 
-<script src="script.js" defer></script>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <p>Phichet Phuangkaeo, Lille, 2026</p>
+    <p><a href="#top" data-i18n="footer.top">Retour en haut ↑</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n-shared.js"></script>
+<script src="assets/js/i18n-index.js"></script>
+<script src="assets/js/site.js"></script>
 <script src="box-logo.js" defer></script>
 </body>
 </html>

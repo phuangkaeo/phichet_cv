@@ -1,0 +1,9 @@
+# preview / tooling artifacts
+.chrome/
+.edge/
+shots/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
